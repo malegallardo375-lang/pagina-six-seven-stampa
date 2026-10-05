@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Six Seven Stampa</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <header class="navbar">
+
+        <a href="#" class="logo">
+            SIX <span>SEVEN</span>
+            <small>STAMPA</small>
+        </a>
+
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#personaliza">Personalizá</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <button class="cart-btn" onclick="mostrarCarrito()">
+            🛒 <span id="cart-count">0</span>
+        </button>
+
+    </header>
+
+
+    <!-- HERO -->
+
+    <main>
+
+        <section class="hero" id="inicio">
+
+            <div class="hero-content">
+
+                <p class="hero-small">ESTAMPADOS & PERSONALIZADOS</p>
+
+                <h1>
+                    Vestí tu idea.
+                    <span>Hacela realidad.</span>
+                </h1>
+
+                <p class="hero-text">
+                    Diseñamos prendas únicas para vos, para tu equipo,
+                    para tus eventos o para regalar.
+                </p>
+
+                <div class="hero-buttons">
+                    <a href="#productos" class="btn primary">
+                        Ver productos
+                    </a>
+
+                    <a href="#personaliza" class="btn secondary">
+                        Personalizá tu prenda
+                    </a>
+                </div>
+
+            </div>
+
+            <div class="hero-image">
+                <div class="shirt-placeholder">
+                    <span>YOUR</span>
+                    <strong>DESIGN</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORÍAS -->
+
+        <section class="categories">
+
+            <div class="section-title">
+                <p>¿QUÉ ESTÁS BUSCANDO?</p>
+                <h2>Elegí tu estilo</h2>
+            </div>
+
+            <div class="category-grid">
+
+                <article class="category-card">
+                    <div class="category-icon">✦</div>
+                    <h3>Personalizados</h3>
+                    <p>
+                        Subí tu foto, frase o diseño
+                        y creá una prenda única.
+                    </p>
+                    <a href="#personaliza">Crear diseño →</a>
+                </article>
+
+                <article class="category-card">
+                    <div class="category-icon">⚽</div>
+                    <h3>Deportivos</h3>
+                    <p>
+                        Diseños para los fanáticos
+                        del fútbol y el deporte.
+                    </p>
+                    <a href="#productos">Ver diseños →</a>
+                </article>
+
+                <article class="category-card">
+                    <div class="category-icon">🎉</div>
+                    <h3>Eventos</h3>
+                    <p>
+                        Prendas y souvenirs para
+                        cumpleaños y celebraciones.
+                    </p>
+                    <a href="#productos">Ver opciones →</a>
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUCTOS -->
+
+        <section class="products" id="productos">
+
+            <div class="section-title">
+
+                <p>LOS MÁS ELEGIDOS</p>
+
+                <h2>Productos destacados</h2>
+
+            </div>
+
+            <div class="product-grid">
+
+                <article class="product">
+
+                    <div class="product-image">
+                        <span>REMERA</span>
+                    </div>
+
+                    <div class="product-info">
+
+                        <p>PERSONALIZADOS</p>
+
+                        <h3>Remera personalizada</h3>
+
+                        <strong>$18.000</strong>
+
+                        <button onclick="agregarCarrito('Remera personalizada', 18000)">
+                            Agregar al carrito
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <article class="product">
+
+                    <div class="product-image">
+                        <span>BUZO</span>
+                    </div>
+
+                    <div class="product-info">
+
+                        <p>PERSONALIZADOS</p>
+
+                        <h3>Buzo estampado</h3>
+
+                        <strong>$35.000</strong>
+
+                        <button onclick="agregarCarrito('Buzo estampado', 35000)">
+                            Agregar al carrito
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <article class="product">
+
+                    <div class="product-image">
+                        <span>FÚTBOL</span>
+                    </div>
+
+                    <div class="product-info">
+
+                        <p>DEPORTIVOS</p>
+
+                        <h3>Remera fútbol</h3>
+
+                        <strong>$20.000</strong>
+
+                        <button onclick="agregarCarrito('Remera fútbol', 20000)">
+                            Agregar al carrito
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <article class="product">
+
+                    <div class="product-image">
+                        <span>EVENTO</span>
+                    </div>
+
+                    <div class="product-info">
+
+                        <p>EVENTOS</p>
+
+                        <h3>Pack para eventos</h3>
+
+                        <strong>Consultar</strong>
+
+                        <button onclick="contactar()">
+                            Consultar
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- PERSONALIZACIÓN -->
+
+        <section class="custom" id="personaliza">
+
+            <div class="custom-content">
+
+                <p>CREÁ ALGO ÚNICO</p>
+
+                <h2>
+                    Tu idea.
+                    <span>Tu diseño.</span>
+                    Tu prenda.
+                </h2>
+
+                <p>
+                    Mandanos tu imagen, frase o idea y nosotros
+                    nos encargamos de convertirla en un diseño.
+                </p>
+
+                <button class="btn primary" onclick="contactar()">
+                    Quiero personalizar
+                </button>
+
+            </div>
+
+
+            <div class="custom-box">
+
+                <div class="upload-icon">↑</div>
+
+                <h3>¿Ya tenés tu diseño?</h3>
+
+                <p>
+                    Enviánoslo y te ayudamos
+                    a preparar tu estampado.
+                </p>
+
+                <button onclick="contactar()">
+                    Enviar diseño
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CONTACTO -->
+
+        <section class="contact" id="contacto">
+
+            <p>¿TENÉS UNA IDEA?</p>
+
+            <h2>Hablemos 💬</h2>
+
+            <p>
+                Consultanos por modelos, talles,
+                diseños personalizados o pedidos para eventos.
+            </p>
+
+            <button class="btn primary" onclick="contactar()">
+                Contactarnos por WhatsApp
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <div class="footer-logo">
+            SIX SEVEN
+            <span>STAMPA</span>
+        </div>
+
+        <p>
+            Diseños que hablan de vos.
+        </p>
+
+        <div class="socials">
+            Instagram · WhatsApp · TikTok
+        </div>
+
+        <small>
+            © 2026 Six Seven Stampa. Todos los derechos reservados.
+        </small>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
