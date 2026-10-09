@@ -20,8 +20,7 @@
     <header class="navbar">
 
         <a href="#" class="logo">
-            SIX <span>SEVEN</span>
-            <small>STAMPA</small>
+          <img src="img/logo.jpeg" alt="Logo de Six Seven">
         </a>
 
         <nav>
@@ -76,8 +75,7 @@
 
             <div class="hero-image">
                 <div class="shirt-placeholder">
-                    <span>YOUR</span>
-                    <strong>DESIGN</strong>
+                    <img src="img/img1.jpeg" alt="imagen principal">
                 </div>
             </div>
 
@@ -259,80 +257,218 @@
         </section>
 
 
-        <!-- PERSONALIZACIÓN -->
-
-        <section class="custom" id="personaliza">
-
-            <div class="custom-content">
-
-                <p>CREÁ ALGO ÚNICO</p>
-
-                <h2>
-                    Tu idea.
-                    <span>Tu diseño.</span>
-                    Tu prenda.
-                </h2>
-
-                <p>
-                    Mandanos tu imagen, frase o idea y nosotros
-                    nos encargamos de convertirla en un diseño.
-                </p>
-
-                <button class="btn primary" onclick="contactar()">
-                    Quiero personalizar
-                </button>
-
+            <!-- GUÍA DE TALLES -->
+        <section class="sizes-section" id="talles">
+            <div class="section-title">
+                <p>¿QUÉ TALLE SOS?</p>
+                <h2>Guía de talles</h2>
             </div>
 
-
-            <div class="custom-box">
-
-                <div class="upload-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M12 16V4M8 8l4-4 4 4"/>
-                        <path d="M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
-                    </svg>
+            <div class="sizes-container">
+                
+                <!-- Tabla Remera Básica -->
+                <div class="size-table-box">
+                    <h3>Remera Básica</h3>
+                    <table class="size-table">
+                        <thead>
+                            <tr>
+                                <th>Talle</th>
+                                <th>Largo (Y)</th>
+                                <th>Ancho (A)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>S</td><td>70 cm</td><td>50 cm</td></tr>
+                            <tr><td>M</td><td>72 cm</td><td>52 cm</td></tr>
+                            <tr><td>L</td><td>74 cm</td><td>54 cm</td></tr>
+                            <tr><td>XL</td><td>76 cm</td><td>56 cm</td></tr>
+                            <tr><td>XXL</td><td>78 cm</td><td>58 cm</td></tr>
+                        </tbody>
+                    </table>
                 </div>
 
-                <h3>¿Ya tenés tu diseño?</h3>
+                <!-- Tabla Remera Oversize -->
+                <div class="size-table-box">
+                    <h3>Remera Oversize</h3>
+                    <table class="size-table">
+                        <thead>
+                            <tr>
+                                <th>Talle</th>
+                                <th>Largo (Y)</th>
+                                <th>Ancho (A)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>XS</td><td>73 cm</td><td>54 cm</td></tr>
+                            <tr><td>1</td><td>74 cm</td><td>56 cm</td></tr>
+                            <tr><td>2</td><td>76 cm</td><td>58 cm</td></tr>
+                            <tr><td>3</td><td>77 cm</td><td>59 cm</td></tr>
+                            <tr><td>4</td><td>81 cm</td><td>61 cm</td></tr>
+                        </tbody>
+                    </table>
+                </div>
 
-                <p>
-                    Enviánoslo y te ayudamos
-                    a preparar tu estampado.
-                </p>
+            </div>
+            
+            <p class="sizes-tip">💡 <strong>Tip:</strong> Te recomendamos medir una prenda tuya que te quede cómoda sobre una superficie plana para comparar las medidas.</p>
+        </section>
 
-                <button onclick="contactar()">
-                    Enviar diseño
-                </button>
+
+
+        <!-- PERSONALIZACIÓN -->
+
+                <!-- FORMULARIO DE IDEA -->
+        <section class="idea-section" id="idea-form">
+            <div class="idea-container">
+                
+                <div class="idea-text-content">
+                    <p class="idea-small-title">¿TENÉS UNA IDEA EN MENTE?</p>
+                    <h2>Contanos tu proyecto y lo hacemos realidad</h2>
+                    <p class="idea-description">
+                        Completá los datos y subí tu diseño, logo o frase. Te asesoramos con los materiales, el tipo de estampa (serigrafía, DTF, vinilo) y te pasamos un presupuesto a tu medida en menos de 24 horas.
+                    </p>
+                    <div class="idea-badge">
+                        <span>✓</span> Asesoramiento de diseño gratuito
+                    </div>
+                </div>
+
+                <div class="idea-form-box">
+                    <form action="#" method="POST" enctype="multipart/form-data" onsubmit="enviarIdea(event)">
+                        
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp / Teléfono</label>
+                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ej. 351 1234567" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prenda">¿Qué prenda buscás?</label>
+                            <select id="prenda" name="prenda" required>
+                                <option value="" disabled selected>Seleccioná una opción</option>
+                                <option value="remera-personalizada">Remera Personalizada</option>
+                                <option value="buzo-estampado">Buzo Estampado</option>
+                                <option value="ropa-trabajo">Indumentaria de Trabajo / Chalecos</option>
+                                <option value="deportivo">Camisetas / Ropa Deportiva</option>
+                                <option value="evento">Pack para Eventos / Egresados</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="detalles">Contanos tu idea brevemente</label>
+                            <textarea id="detalles" name="detalles" rows="4" placeholder="Ej. Necesito 15 buzos negros con el logo de mi taller en la espalda y el nombre de cada uno al frente..." required></textarea>
+                        </div>
+
+                        <div class="form-group-file">
+                            <label for="archivo" class="file-label">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="file-icon">
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+                                </svg>
+                                <span>Subí tu logo o referencia (Opcional)</span>
+                            </label>
+                            <input type="file" id="archivo" name="archivo" accept="image/*,.pdf">
+                        </div>
+
+                        <button type="submit" class="btn primary form-submit-btn">
+                            Enviar mi idea por WhatsApp
+                        </button>
+
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        </section>
+            <!-- CLIENTES Y CASOS REALES -->
+        <section class="cases" id="casos">
+
+            <div class="section-title">
+                <p>NUESTROS TRABAJOS</p>
+                <h2>Clientes que confían en nosotros</h2>
+            </div>
+
+            <div class="cases-grid">
+
+                <article class="case-card">
+                    <div class="case-image">
+                        <img src="img/prointek.jpeg" alt="Chalecos reflectivos Prointek">
+                    </div>
+                    <div class="case-info">
+                        <span>ROPA DE TRABAJO</span>
+                        <h3>Indumentaria Prointek Ingeniería</h3>
+                        <p>
+                            Desarrollamos chalecos reflectivos de alta visibilidad con estampa institucional duradera. 
+                            Garantizamos seguridad y presencia de marca para su personal técnico.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="case-card">
+                    <div class="case-image">
+                        <img src="img/centro-motor.jpeg" alt="Remera Centro Motor Toyota">
+                    </div>
+                    <div class="case-info">
+                        <span>CORPORATIVO</span>
+                        <h3>Remeras Staff Centro Motor</h3>
+                        <p>
+                            Producción de remeras premium de algodón para el equipo de Toyota Gazoo Racing Argentina. 
+                            Estampas con excelente definición y fidelidad de los colores oficiales.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="case-card">
+                    <div class="case-image">
+                        <img src="img/bebe-camino.jpeg" alt="Remeras personalizadas Bebe en camino">
+                    </div>
+                    <div class="case-info">
+                        <span>EVENTOS & REGALOS</span>
+                        <h3>Diseño familiar "Bebe en camino!"</h3>
+                        <p>
+                            Creamos remeras personalizadas con ilustraciones a todo color para ocasiones especiales. 
+                            Estampados suaves al tacto e ideales para sesiones fotográficas familiares.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="case-card">
+                    <div class="case-image">
+                        <img src="img/super-hielo.jpeg" alt="Buzo Super Hielo">
+                    </div>
+                    <div class="case-info">
+                        <span>MERCHANDISING</span>
+                        <h3>Buzos personalizados Super Hielo</h3>
+                        <p>
+                            Buzos con frisa de abrigo superior y estampa trasera de gran tamaño con logo de mascota corporativa. 
+                            Colores vibrantes que resisten múltiples lavados.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="case-card">
+                    <div class="case-image">
+                        <img src="img/cabrones.jpeg" alt="Buzo Moto Quad Cabrones">
+                    </div>
+                    <div class="case-info">
+                        <span>AGRUPACIONES</span>
+                        <h3>Buzos oficiales Cabrones Moto-Quad</h3>
+                        <p>
+                            Indumentaria exclusiva para la agrupación de Córdoba, Argentina. 
+                            Diseños complejos con detalles finos en tinta blanca y naranja sobre prendas oscuras.
+                        </p>
+                    </div>
+                </article>
 
             </div>
 
         </section>
 
-
-        <!-- CONTACTO -->
-
-        <section class="contact" id="contacto">
-
-            <p>¿TENÉS UNA IDEA?</p>
-
-            <h2>
-                Hablemos
-                <svg class="icon icon-inline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5c-1.1 0-2.1-.2-3.1-.6L4 20l1.4-4A7.5 7.5 0 1 1 21 11.5Z"/>
-                </svg>
-            </h2>
-
-            <p>
-                Consultanos por modelos, talles,
-                diseños personalizados o pedidos para eventos.
-            </p>
-
-            <button class="btn primary" onclick="contactar()">
-                Contactarnos por WhatsApp
-            </button>
-
-        </section>
 
     </main>
 

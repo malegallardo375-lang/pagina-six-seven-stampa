@@ -34,6 +34,14 @@ body {
 
 /* NAVBAR */
 
+.navbar .logo img {
+    height: 80px; /* Ajusta este número según qué tan grande quieras el logo */
+    width: auto;  /* Evita que la imagen se deforme o estire */
+    display: block;
+}
+
+
+
 .navbar {
     height: 85px;
     padding: 0 7%;
@@ -169,6 +177,15 @@ body {
 
 
 /* HERO IMAGE */
+
+.shirt-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    border-radius: 4px; /* Opcional: redondea sutilmente las esquinas de la foto */
+}
+
 
 .hero-image {
     display: flex;
@@ -901,4 +918,320 @@ footer small {
         margin-left: auto;
         margin-right: auto;
     }
+}
+
+/* SECCIÓN CASOS DE ÉXITO REALES */
+
+.cases {
+    background: #f7f6f4;
+}
+
+/* La magia de CSS Grid para que sea responsivo automáticamente */
+.cases-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.case-card {
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .04);
+    display: flex;
+    flex-direction: column;
+}
+
+.case-image {
+    height: 250px;
+    background: #dedbd5;
+    overflow: hidden;
+}
+
+.case-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; /* Centra y recorta la foto para que no se deforme */
+    transition: transform .3s ease;
+}
+
+/* Efecto sutil de zoom al pasar el mouse por encima de la tarjeta */
+.case-card:hover .case-image img {
+    transform: scale(1.04);
+}
+
+.case-info {
+    padding: 25px;
+    flex-grow: 1;
+}
+
+.case-info span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: #777;
+    display: block;
+    margin-bottom: 8px;
+}
+
+.case-info h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #111;
+}
+
+.case-info p {
+    color: #555;
+    line-height: 1.6;
+    font-size: 13.5px;
+}
+
+/* FORMULARIO DE IDEA */
+
+.idea-section {
+    background: #171717; /* Fondo oscuro que contrasta excelente con los trabajos */
+    color: white;
+    padding: 100px 8%;
+}
+
+.idea-container {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 60px;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.idea-text-content .idea-small-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+    color: #aaa;
+    margin-bottom: 15px;
+}
+
+.idea-text-content h2 {
+    font-size: clamp(32px, 4vw, 48px);
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.idea-description {
+    color: #ccc;
+    line-height: 1.7;
+    font-size: 15px;
+    margin-bottom: 30px;
+}
+
+.idea-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.07);
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.idea-badge span {
+    color: #4cd137; /* Tilde verde de validación */
+}
+
+/* Caja del Formulario */
+.idea-form-box {
+    background: #222222;
+    padding: 40px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #aaa;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: white;
+    padding: 14px;
+    font-family: inherit;
+    font-size: 14px;
+    border-radius: 4px;
+    outline: none;
+    transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: white;
+}
+
+/* Personalización del selector select */
+.form-group select {
+    cursor: pointer;
+    appearance: none; /* Quita la flecha nativa para un look más limpio */
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://w3.org' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><polyline points='6 9 12 15 18 9'></polyline></svg>");
+    background-repeat: no-repeat;
+    background-position: right 14px center;
+    background-size: 16px;
+    padding-right: 40px;
+}
+
+/* Zona de subir archivo */
+.form-group-file {
+    margin-bottom: 25px;
+}
+
+.form-group-file input[type="file"] {
+    display: none; /* Escondemos el botón feo nativo */
+}
+
+.file-label {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    border: 1px dashed #444;
+    padding: 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.02);
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.file-label:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: #666;
+}
+
+.file-icon {
+    width: 18px;
+    height: 18px;
+    color: #aaa;
+}
+
+.file-label span {
+    font-size: 13px;
+    color: #ccc;
+    font-weight: 500;
+}
+
+.form-submit-btn {
+    width: 100%;
+    background: white;
+    color: #111;
+    padding: 16px;
+    text-align: center;
+}
+
+.form-submit-btn:hover {
+    background: #e5e5e5;
+}
+
+/* Responsivo para móviles */
+@media (max-width: 900px) {
+    .idea-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .idea-form-box {
+        padding: 25px;
+    }
+}
+
+/* GUÍA DE TALLES */
+
+.sizes-section {
+    background: white; /* Mantiene la alternancia de fondos */
+    padding: 100px 8%;
+}
+
+.sizes-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.size-table-box {
+    background: #f7f6f4;
+    padding: 30px;
+    border-radius: 4px;
+}
+
+.size-table-box h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.size-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.size-table th, 
+.size-table td {
+    padding: 14px;
+    text-align: center;
+    font-size: 14px;
+}
+
+.size-table th {
+    background: #111;
+    color: white;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.size-table tbody tr {
+    border-bottom: 1px solid #eee;
+}
+
+/* Color intercalado en las filas para leer mejor */
+.size-table tbody tr:nth-child(even) {
+    background: #fcfcfc;
+}
+
+.size-table tbody tr:last-child {
+    border-bottom: none;
+}
+
+.size-table tbody td:first-child {
+    font-weight: 700;
+    color: #111;
+}
+
+.sizes-tip {
+    text-align: center;
+    margin-top: 40px;
+    color: #666;
+    font-size: 14px;
 }
