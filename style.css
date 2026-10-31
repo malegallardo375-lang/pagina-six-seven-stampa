@@ -1235,3 +1235,261 @@ footer small {
     color: #666;
     font-size: 14px;
 }
+
+
+/* ========================================
+   MEJORAS GENERALES
+======================================== */
+
+:root {
+    --color-fondo: #f7f6f4;
+    --color-texto: #151515;
+    --color-acento: #d2cec5;
+    --radio: 8px;
+    --transicion: 0.25s ease;
+}
+
+body {
+    overflow-x: hidden;
+}
+
+body.carrito-abierto {
+    overflow: hidden;
+}
+
+a,
+button,
+input,
+select,
+textarea {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+a {
+    transition:
+        background-color var(--transicion),
+        color var(--transicion),
+        transform var(--transicion),
+        opacity var(--transicion);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid #8b8171;
+    outline-offset: 4px;
+}
+
+/* Botones */
+
+.btn:hover,
+.product-info button:hover {
+    opacity: 0.84;
+}
+
+.btn:active,
+.product-info button:active {
+    transform: scale(0.98);
+}
+
+/* Productos */
+
+.product {
+    border-radius: var(--radio);
+    overflow: hidden;
+    transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.product:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.product-info button {
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.product-image {
+    overflow: hidden;
+}
+
+/* Categorías y casos */
+
+.category-card,
+.case-card {
+    transition: transform var(--transicion), box-shadow var(--transicion);
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.06);
+}
+
+.case-card {
+    border-radius: var(--radio);
+}
+
+/* Formulario */
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    min-width: 0;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-submit-btn {
+    border-radius: 4px;
+}
+
+.file-label {
+    overflow-wrap: anywhere;
+    text-align: center;
+}
+
+/* Carrito */
+
+.cart-sidebar {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+
+.cart-checkout:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Navegación hacia anclas */
+
+section[id],
+article[id],
+div[id] {
+    scroll-margin-top: 100px;
+}
+
+/* Tablet y móvil */
+
+@media (max-width: 900px) {
+    .navbar {
+        padding-inline: 5%;
+    }
+
+    .navbar .logo img {
+        height: 64px;
+        max-width: 150px;
+        object-fit: contain;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .idea-container {
+        gap: 30px;
+    }
+}
+
+@media (max-width: 550px) {
+    .navbar {
+        height: 72px;
+        padding-inline: 16px;
+    }
+
+    .navbar .logo img {
+        height: 56px;
+        max-width: 125px;
+    }
+
+    .cart-btn {
+        padding: 10px 13px;
+    }
+
+    .hero {
+        min-height: auto;
+        gap: 42px;
+    }
+
+    .hero h1 {
+        font-size: clamp(38px, 10vw, 52px);
+        letter-spacing: -1.8px;
+    }
+
+    .hero-small {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .hero-buttons .btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .category-grid,
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-title h2 {
+        font-size: clamp(28px, 8vw, 36px);
+    }
+
+    .idea-form-box {
+        padding: 20px;
+    }
+
+    .sizes-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .size-table-box {
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .size-table th,
+    .size-table td {
+        padding: 10px 6px;
+        font-size: 12px;
+    }
+
+    .cart-sidebar {
+        width: 100%;
+        max-width: 100%;
+    }
+
+    #whatsapp-float {
+        width: 54px;
+        height: 54px;
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+/* Respeta las preferencias de movimiento */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
