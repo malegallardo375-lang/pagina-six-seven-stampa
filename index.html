@@ -9,169 +9,292 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <!-- NAVEGACIÓN -->
-    <header class="navbar">
+
+    <!-- ENCABEZADO -->
+    <!-- ENCABEZADO -->
+<header class="navbar">
+    <div class="navbar-top">
         <a href="#inicio" class="logo" aria-label="Six Seven Stampa - Inicio">
             <img src="img/logo.jpeg" alt="Logo de Six Seven Stampa">
         </a>
+    </div>
 
-        <nav aria-label="Navegación principal">
-            <a href="#inicio">Inicio</a>
-            <a href="#productos">Productos</a>
-            <a href="#idea-form">Personalizá</a>
-            
-        </nav>
-
-        <button class="cart-btn" type="button" onclick="mostrarCarrito()" aria-label="Abrir carrito">
-            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M6 7h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 7Z"/>
-                <path d="M9 7V6a3 3 0 0 1 6 0v1"/>
-            </svg>
-            <span id="cart-count">0</span>
-        </button>
-    </header>
-
+    <!-- BARRA ANIMADA -->
+    <div class="announcement-bar">
+        <div class="announcement-track">
+            <span>ENVÍOS A TODO EL PAÍS</span>
+            <span>✦</span>
+            <span>DISEÑOS PERSONALIZADOS</span>
+            <span>✦</span>
+            <span>ESTAMPADOS A MEDIDA</span>
+            <span>✦</span>
+            <span>ENVÍOS A TODO EL PAÍS</span>
+            <span>✦</span>
+            <span>DISEÑOS PERSONALIZADOS</span>
+            <span>✦</span>
+            <span>ESTAMPADOS A MEDIDA</span>
+            <span>✦</span>
+        </div>
+    </div>
+</header>
     <main>
+
         <!-- PORTADA -->
         <section class="hero" id="inicio">
+
             <div class="hero-content">
                 <p class="hero-small">ESTAMPADOS &amp; PERSONALIZADOS</p>
+
                 <h1>Vestí tu idea. <span>Hacela realidad.</span></h1>
+
                 <p class="hero-text">
                     Diseñamos prendas únicas para vos, para tu equipo,
                     para tus eventos o para regalar.
                 </p>
-                <div class="hero-buttons">
-                    <a href="#productos" class="btn primary">Ver productos</a>
-                    <a href="#idea-form" class="btn secondary">Personalizá tu prenda</a>
-                </div>
             </div>
 
+            <!-- IMAGEN TEMPORAL: MÁS ADELANTE SE REEMPLAZARÁ POR EL VIDEO -->
             <div class="hero-image">
                 <div class="shirt-placeholder">
                     <img src="img/img1.jpeg" alt="Prenda personalizada de Six Seven Stampa">
                 </div>
             </div>
+
         </section>
 
-        <!-- CATEGORÍAS -->
-        <section class="categories" aria-labelledby="categories-title">
+
+        <!-- CLIENTES Y CASOS REALES -->
+        <section class="cases" id="casos">
+
             <div class="section-title">
-                <p>¿QUÉ ESTÁS BUSCANDO?</p>
-                <h2 id="categories-title">Elegí tu estilo</h2>
+                <p>NUESTROS TRABAJOS</p>
+                <h2>Clientes que confían en nosotros</h2>
             </div>
 
-            <div class="category-grid">
-                <article class="category-card">
-                    <div class="category-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 2c.6 3.4 2 4.8 5.4 5.4-3.4.6-4.8 2-5.4 5.4-.6-3.4-2-4.8-5.4-5.4C10 6.8 11.4 5.4 12 2Z"/>
-                            <path d="M19 15c.3 1.7 1 2.4 2.7 2.7-1.7.3-2.4 1-2.7 2.7-.3-1.7-1-2.4-2.7-2.7 1.7-1 2.4-1 2.7-2.7Z"/>
-                        </svg>
+            <div class="cases-grid">
+
+                <article class="case-card">
+                    <div class="case-image">
+                        <img src="img/prointek.jpeg" alt="Chalecos reflectivos Prointek">
                     </div>
-                    <h3>Personalizados</h3>
-                    <p>Subí tu foto, frase o diseño y creá una prenda única.</p>
-                    <a href="#idea-form">Crear diseño →</a>
+
+                    <div class="case-info">
+                        <span>ROPA DE TRABAJO</span>
+                        <h3>Indumentaria Prointek Ingeniería</h3>
+                        <p>
+                            Desarrollamos chalecos reflectivos de alta visibilidad
+                            con estampa institucional duradera. Garantizamos
+                            seguridad y presencia de marca para su personal técnico.
+                        </p>
+                    </div>
                 </article>
 
-                <article class="category-card">
-                    <div class="category-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="9"/>
-                            <path d="M12 7.5 15.5 10l-1.3 4.1H9.8L8.5 10 12 7.5Z"/>
-                            <path d="M12 7.5V4M15.5 10l3-1M14.2 14.1l1.8 2.7M8.5 10l-3-1M9.8 14.1 8 16.8"/>
-                        </svg>
+                <article class="case-card">
+                    <div class="case-image">
+                        <img src="img/centro-motor.jpeg" alt="Remera Centro Motor Toyota">
                     </div>
-                    <h3>Deportivos</h3>
-                    <p>Diseños para los fanáticos del fútbol y el deporte.</p>
-                    <a href="#productos">Ver diseños →</a>
+
+                    <div class="case-info">
+                        <span>CORPORATIVO</span>
+                        <h3>Remeras Staff Centro Motor</h3>
+                        <p>
+                            Producción de remeras premium de algodón para el equipo
+                            de Toyota Gazoo Racing Argentina. Estampas con excelente
+                            definición y fidelidad de los colores oficiales.
+                        </p>
+                    </div>
                 </article>
 
-                <article class="category-card">
-                    <div class="category-icon" aria-hidden="true">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 20 14 10"/>
-                            <path d="M14 4v2M19 9h-2M17.5 5.5l-1.4 1.4M9 15l1.5 1.5M6 12l1.5 1.5"/>
-                            <circle cx="17" cy="4" r="1" fill="currentColor" stroke="none"/>
-                            <circle cx="20" cy="11" r="1" fill="currentColor" stroke="none"/>
-                            <circle cx="11" cy="18" r="1" fill="currentColor" stroke="none"/>
-                        </svg>
+                <article class="case-card">
+                    <div class="case-image">
+                        <img src="img/bebe-camino.jpeg" alt="Remeras personalizadas Bebé en camino">
                     </div>
-                    <h3>Eventos</h3>
-                    <p>Prendas y souvenirs para cumpleaños y celebraciones.</p>
-                    <a href="#eventos">Ver opciones →</a>
+
+                    <div class="case-info">
+                        <span>EVENTOS &amp; REGALOS</span>
+                        <h3>Diseño familiar “Bebé en camino”</h3>
+                        <p>
+                            Creamos remeras personalizadas con ilustraciones a todo
+                            color para ocasiones especiales. Ideales para sesiones
+                            fotográficas familiares.
+                        </p>
+                    </div>
                 </article>
+
+                <article class="case-card">
+                    <div class="case-image">
+                        <img src="img/super-hielo.jpeg" alt="Buzo Super Hielo">
+                    </div>
+
+                    <div class="case-info">
+                        <span>MERCHANDISING</span>
+                        <h3>Buzos personalizados Super Hielo</h3>
+                        <p>
+                            Buzos con frisa de abrigo y estampa trasera de gran
+                            tamaño con logo de mascota corporativa.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="case-card">
+                    <div class="case-image">
+                        <img src="img/cabrones.jpeg" alt="Buzo Moto Quad Cabrones">
+                    </div>
+
+                    <div class="case-info">
+                        <span>AGRUPACIONES</span>
+                        <h3>Buzos oficiales Cabrones Moto-Quad</h3>
+                        <p>
+                            Indumentaria exclusiva para la agrupación de Córdoba,
+                            Argentina. Diseños con detalles en tinta blanca
+                            y naranja sobre prendas oscuras.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- PERSONALIZACIÓN -->
+        <section class="idea-section" id="idea-form">
+
+            <div class="idea-container">
+
+                <div class="idea-text-content">
+                    <p class="idea-small-title">¿TENÉS UNA IDEA EN MENTE?</p>
+
+                    <h2>Contanos tu proyecto y lo hacemos realidad</h2>
+
+                    <p class="idea-description">
+                        Completá los datos y subí tu diseño, logo o frase.
+                        Te asesoramos con los materiales, el tipo de estampa
+                        (serigrafía, DTF, vinilo) y te pasamos un presupuesto
+                        a tu medida en menos de 24 horas.
+                    </p>
+
+                    <div class="idea-badge">
+                        <span>✓</span>
+                        Asesoramiento de diseño gratuito
+                    </div>
+                </div>
+
+
+                <div class="idea-form-box">
+
+                    <form action="#" method="POST" enctype="multipart/form-data" onsubmit="enviarIdea(event)">
+
+                        <div class="form-group">
+                            <label for="nombre">Nombre completo</label>
+                            <input
+                                type="text"
+                                id="nombre"
+                                name="nombre"
+                                placeholder="Ej. Juan Pérez"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="whatsapp">WhatsApp / Teléfono</label>
+                            <input
+                                type="tel"
+                                id="whatsapp"
+                                name="whatsapp"
+                                placeholder="Ej. 351 1234567"
+                                autocomplete="tel"
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prenda">¿Qué prenda buscás?</label>
+
+                            <select id="prenda" name="prenda" required>
+                                <option value="" disabled selected>Seleccioná una opción</option>
+                                <option value="remera-personalizada">Remera personalizada</option>
+                                <option value="buzo-estampado">Buzo estampado</option>
+                                <option value="ropa-trabajo">Indumentaria de trabajo / chalecos</option>
+                                <option value="deportivo">Camisetas / ropa deportiva</option>
+                                <option value="evento">Pack para eventos / egresados</option>
+                                <option value="otro">Otro</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="detalles">Contanos tu idea brevemente</label>
+
+                            <textarea
+                                id="detalles"
+                                name="detalles"
+                                rows="4"
+                                placeholder="Ej. Necesito 15 buzos negros con el logo de mi taller..."
+                                required
+                            ></textarea>
+                        </div>
+
+                        <div class="form-group-file">
+
+                            <label for="archivo" class="file-label">
+
+                                <svg viewBox="0 0 24 24" fill="none"
+                                    stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round"
+                                    class="file-icon" aria-hidden="true">
+
+                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                    <polyline points="17 8 12 3 7 8"/>
+                                    <line x1="12" y1="3" x2="12" y2="15"/>
+
+                                </svg>
+
+                                <span>Subí tu logo o referencia (Opcional)</span>
+
+                            </label>
+
+                            <input type="file" id="archivo" name="archivo" accept="image/*,.pdf">
+
+                        </div>
+
+                        <button type="submit" class="btn primary form-submit-btn">
+                            Enviar mi idea por WhatsApp
+                        </button>
+
+                    </form>
+                </div>
+
             </div>
         </section>
 
-        <!-- PRODUCTOS -->
-        <section class="products" id="productos" aria-labelledby="products-title">
-            <div class="section-title">
-                <p>LOS MÁS ELEGIDOS</p>
-                <h2 id="products-title">Productos destacados</h2>
-            </div>
-
-            <div class="product-grid">
-                <article class="product">
-                    <div class="product-image"><span>REMERA</span></div>
-                    <div class="product-info">
-                        <p>PERSONALIZADOS</p>
-                        <h3>Remera personalizada</h3>
-                        <strong>$18.000</strong>
-                        <button type="button" onclick="agregarCarrito('Remera personalizada', 18000)">Agregar al carrito</button>
-                    </div>
-                </article>
-
-                <article class="product">
-                    <div class="product-image"><span>BUZO</span></div>
-                    <div class="product-info">
-                        <p>PERSONALIZADOS</p>
-                        <h3>Buzo estampado</h3>
-                        <strong>$35.000</strong>
-                        <button type="button" onclick="agregarCarrito('Buzo estampado', 35000)">Agregar al carrito</button>
-                    </div>
-                </article>
-
-                <article class="product">
-                    <div class="product-image"><span>FÚTBOL</span></div>
-                    <div class="product-info">
-                        <p>DEPORTIVOS</p>
-                        <h3>Remera fútbol</h3>
-                        <strong>$20.000</strong>
-                        <button type="button" onclick="agregarCarrito('Remera fútbol', 20000)">Agregar al carrito</button>
-                    </div>
-                </article>
-
-                <article class="product">
-                    <div class="product-image"><span>EVENTO</span></div>
-                    <div class="product-info">
-                        <p>EVENTOS</p>
-                        <h3>Pack para eventos</h3>
-                        <strong>Consultar</strong>
-                        <button type="button" onclick="contactar()">Consultar</button>
-                    </div>
-                </article>
-            </div>
-        </section>
 
         <!-- GUÍA DE TALLES -->
         <section class="sizes-section" id="talles">
+
             <div class="section-title">
                 <p>¿QUÉ TALLE SOS?</p>
                 <h2>Guía de talles</h2>
             </div>
 
             <div class="sizes-container">
+
                 <div class="size-table-box">
                     <h3>Remera Básica</h3>
+
                     <table class="size-table">
                         <thead>
-                            <tr><th>Talle</th><th>Largo (Y)</th><th>Ancho (A)</th></tr>
+                            <tr>
+                                <th>Talle</th>
+                                <th>Largo (Y)</th>
+                                <th>Ancho (A)</th>
+                            </tr>
                         </thead>
+
                         <tbody>
                             <tr><td>S</td><td>70 cm</td><td>50 cm</td></tr>
                             <tr><td>M</td><td>72 cm</td><td>52 cm</td></tr>
@@ -182,12 +305,19 @@
                     </table>
                 </div>
 
+
                 <div class="size-table-box">
                     <h3>Remera Oversize</h3>
+
                     <table class="size-table">
                         <thead>
-                            <tr><th>Talle</th><th>Largo (Y)</th><th>Ancho (A)</th></tr>
+                            <tr>
+                                <th>Talle</th>
+                                <th>Largo (Y)</th>
+                                <th>Ancho (A)</th>
+                            </tr>
                         </thead>
+
                         <tbody>
                             <tr><td>XS</td><td>73 cm</td><td>54 cm</td></tr>
                             <tr><td>1</td><td>74 cm</td><td>56 cm</td></tr>
@@ -197,212 +327,117 @@
                         </tbody>
                     </table>
                 </div>
+
             </div>
 
-            <p class="sizes-tip">💡 <strong>Tip:</strong> Te recomendamos medir una prenda tuya que te quede cómoda sobre una superficie plana para comparar las medidas.</p>
+            <p class="sizes-tip">
+                💡 <strong>Tip:</strong> Te recomendamos medir una prenda tuya
+                que te quede cómoda sobre una superficie plana para comparar las medidas.
+            </p>
+
         </section>
 
-        <!-- PERSONALIZACIÓN -->
-        <section class="idea-section" id="idea-form">
-            <div class="idea-container">
-                <div class="idea-text-content">
-                    <p class="idea-small-title">¿TENÉS UNA IDEA EN MENTE?</p>
-                    <h2>Contanos tu proyecto y lo hacemos realidad</h2>
-                    <p class="idea-description">
-                        Completá los datos y subí tu diseño, logo o frase. Te asesoramos con los materiales, el tipo de estampa (serigrafía, DTF, vinilo) y te pasamos un presupuesto a tu medida en menos de 24 horas.
-                    </p>
-                    <div class="idea-badge">
-                        <span>✓</span> Asesoramiento de diseño gratuito
-                    </div>
-                </div>
-
-                <div class="idea-form-box">
-                    <form action="#" method="POST" enctype="multipart/form-data" onsubmit="enviarIdea(event)">
-                        <div class="form-group">
-                            <label for="nombre">Nombre completo</label>
-                            <input type="text" id="nombre" name="nombre" placeholder="Ej. Juan Pérez" autocomplete="name" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="whatsapp">WhatsApp / Teléfono</label>
-                            <input type="tel" id="whatsapp" name="whatsapp" placeholder="Ej. 351 1234567" autocomplete="tel" required>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="prenda">¿Qué prenda buscás?</label>
-                            <select id="prenda" name="prenda" required>
-                                <option value="" disabled selected>Seleccioná una opción</option>
-                                <option value="remera-personalizada">Remera personalizada</option>
-                                <option value="buzo-estampado">Buzo estampado</option>
-                                <option value="ropa-trabajo">Indumentaria de trabajo / chalecos</option>
-                                <option value="deportivo">Camisetas / ropa deportiva</option>
-                                <option value="evento">Pack para eventos / egresados</option>
-                            </select>
-                        </div>
-
-                        <div class="form-group">
-                            <label for="detalles">Contanos tu idea brevemente</label>
-                            <textarea id="detalles" name="detalles" rows="4" placeholder="Ej. Necesito 15 buzos negros con el logo de mi taller..." required></textarea>
-                        </div>
-
-                        <div class="form-group-file">
-                            <label for="archivo" class="file-label">
-                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="file-icon" aria-hidden="true">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                    <polyline points="17 8 12 3 7 8"/>
-                                    <line x1="12" y1="3" x2="12" y2="15"/>
-                                </svg>
-                                <span>Subí tu logo o referencia (Opcional)</span>
-                            </label>
-                            <input type="file" id="archivo" name="archivo" accept="image/*,.pdf">
-                        </div>
-
-                        <button type="submit" class="btn primary form-submit-btn">Enviar mi idea por WhatsApp</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- CLIENTES Y CASOS REALES -->
-        <section class="cases" id="casos">
-            <div class="section-title">
-                <p>NUESTROS TRABAJOS</p>
-                <h2>Clientes que confían en nosotros</h2>
-            </div>
-
-            <div class="cases-grid">
-                <article class="case-card">
-                    <div class="case-image"><img src="img/prointek.jpeg" alt="Chalecos reflectivos Prointek"></div>
-                    <div class="case-info">
-                        <span>ROPA DE TRABAJO</span>
-                        <h3>Indumentaria Prointek Ingeniería</h3>
-                        <p>Desarrollamos chalecos reflectivos de alta visibilidad con estampa institucional duradera. Garantizamos seguridad y presencia de marca para su personal técnico.</p>
-                    </div>
-                </article>
-
-                <article class="case-card">
-                    <div class="case-image"><img src="img/centro-motor.jpeg" alt="Remera Centro Motor Toyota"></div>
-                    <div class="case-info">
-                        <span>CORPORATIVO</span>
-                        <h3>Remeras Staff Centro Motor</h3>
-                        <p>Producción de remeras premium de algodón para el equipo de Toyota Gazoo Racing Argentina. Estampas con excelente definición y fidelidad de los colores oficiales.</p>
-                    </div>
-                </article>
-
-                <article class="case-card">
-                    <div class="case-image"><img src="img/bebe-camino.jpeg" alt="Remeras personalizadas Bebé en camino"></div>
-                    <div class="case-info">
-                        <span>EVENTOS &amp; REGALOS</span>
-                        <h3>Diseño familiar “Bebé en camino”</h3>
-                        <p>Creamos remeras personalizadas con ilustraciones a todo color para ocasiones especiales. Estampados suaves al tacto e ideales para sesiones fotográficas familiares.</p>
-                    </div>
-                </article>
-
-                <article class="case-card">
-                    <div class="case-image"><img src="img/super-hielo.jpeg" alt="Buzo Super Hielo"></div>
-                    <div class="case-info">
-                        <span>MERCHANDISING</span>
-                        <h3>Buzos personalizados Super Hielo</h3>
-                        <p>Buzos con frisa de abrigo superior y estampa trasera de gran tamaño con logo de mascota corporativa. Colores vibrantes que resisten múltiples lavados.</p>
-                    </div>
-                </article>
-
-                <article class="case-card">
-                    <div class="case-image"><img src="img/cabrones.jpeg" alt="Buzo Moto Quad Cabrones"></div>
-                    <div class="case-info">
-                        <span>AGRUPACIONES</span>
-                        <h3>Buzos oficiales Cabrones Moto-Quad</h3>
-                        <p>Indumentaria exclusiva para la agrupación de Córdoba, Argentina. Diseños complejos con detalles finos en tinta blanca y naranja sobre prendas oscuras.</p>
-                    </div>
-                </article>
-            </div>
-        </section>
     </main>
+
 
     <!-- PIE DE PÁGINA -->
     <footer id="contacto">
+
         <div class="footer-top">
+
             <div class="footer-brand">
+
                 <div class="footer-logo">
                     SIX SEVEN
                     <span>STAMPA</span>
                 </div>
+
                 <p>Diseños que hablan de vos.</p>
 
                 <div class="socials">
-                    <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" onclick="return false;">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                    <a href="#" target="_blank" rel="noopener noreferrer"
+                        aria-label="Instagram" onclick="return false;">
+
+                        <svg viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="1.6"
+                            stroke-linecap="round" stroke-linejoin="round"
+                            aria-hidden="true">
+
                             <rect x="3" y="3" width="18" height="18" rx="5"/>
                             <circle cx="12" cy="12" r="4"/>
-                            <circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/>
+                            <circle cx="17.3" cy="6.7" r="1"
+                                fill="currentColor" stroke="none"/>
+
                         </svg>
                     </a>
+
+
                     <a href="#" onclick="contactar(); return false;" aria-label="WhatsApp">
-                        <svg viewBox="0 0 32 32" fill="currentColor" stroke="none" aria-hidden="true">
+
+                        <svg viewBox="0 0 32 32" fill="currentColor"
+                            stroke="none" aria-hidden="true">
+
                             <path d="M16.004 3C9.374 3 4 8.374 4 15.004c0 2.42.71 4.675 1.934 6.573L4 29l7.59-1.9a11.93 11.93 0 0 0 4.414.837h.005C22.64 27.937 28 22.563 28 15.933 28 9.303 22.634 3 16.004 3zm0 21.73h-.004a9.9 9.9 0 0 1-5.05-1.384l-.362-.215-3.75.939.998-3.655-.236-.375a9.86 9.86 0 0 1-1.52-5.276c0-5.47 4.454-9.925 9.928-9.925 2.652 0 5.144 1.034 7.018 2.91a9.86 9.86 0 0 1 2.906 7.02c0 5.47-4.456 9.961-9.928 9.961zm5.44-7.43c-.298-.15-1.76-.868-2.033-.967-.273-.1-.472-.149-.67.15-.198.298-.767.967-.94 1.165-.173.198-.347.223-.644.075-.298-.15-1.258-.464-2.397-1.48-.886-.79-1.484-1.766-1.658-2.064-.173-.298-.018-.459.13-.608.134-.134.298-.347.447-.52.15-.174.198-.298.298-.497.1-.198.05-.372-.025-.52-.075-.15-.67-1.614-.918-2.212-.242-.58-.487-.502-.67-.512l-.57-.01c-.198 0-.52.075-.792.372-.273.298-1.04 1.017-1.04 2.48s1.065 2.877 1.213 3.075c.15.198 2.097 3.2 5.08 4.49.71.306 1.263.49 1.694.627.712.227 1.36.195 1.872.118.571-.085 1.76-.72 2.008-1.414.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
+
                         </svg>
                     </a>
+
                 </div>
             </div>
 
-            <div class="footer-links">
-                <h4>Navegación</h4>
-                <a href="#inicio">Inicio</a>
-                <a href="#productos">Productos</a>
-                <a href="#idea-form">Personalizá</a>
-                <a href="#contacto">Contacto</a>
-            </div>
 
             <div class="footer-contact">
+
                 <h4>Contacto</h4>
-                <p>¿Tenés una idea? Escribinos y te ayudamos a hacerla realidad.</p>
+
+                <p>
+                    ¿Tenés una idea? Escribinos y te ayudamos
+                    a hacerla realidad.
+                </p>
+
                 <button class="footer-whatsapp" type="button" onclick="contactar()">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+
                         <path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5c-1.1 0-2.1-.2-3.1-.6L4 20l1.4-4A7.5 7.5 0 1 1 21 11.5Z"/>
+
                     </svg>
+
                     Escribinos
+
                 </button>
+
             </div>
+
         </div>
+
 
         <div class="footer-bottom">
             <small>© 2026 Six Seven Stampa. Todos los derechos reservados.</small>
         </div>
+
     </footer>
 
-    <!-- CARRITO LATERAL -->
-    <div class="cart-overlay" id="cart-overlay" onclick="cerrarCarrito()"></div>
-
-    <aside class="cart-sidebar" id="cart-sidebar" aria-label="Carrito de compras" aria-hidden="true">
-        <div class="cart-sidebar-header">
-            <h3>Tu carrito</h3>
-            <button class="cart-close" type="button" onclick="cerrarCarrito()" aria-label="Cerrar carrito">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
-                    <path d="M6 6l12 12M18 6 6 18"/>
-                </svg>
-            </button>
-        </div>
-
-        <div class="cart-items" id="cart-items">
-            <p class="cart-empty">Tu carrito está vacío.</p>
-        </div>
-
-        <div class="cart-sidebar-footer">
-            <div class="cart-total-row">
-                <span>Total</span>
-                <strong id="cart-total">$0</strong>
-            </div>
-            <button class="btn primary cart-checkout" type="button" onclick="finalizarCompra()">Finalizar por WhatsApp</button>
-        </div>
-    </aside>
 
     <!-- WHATSAPP FLOTANTE -->
-    <a href="#" id="whatsapp-float" onclick="contactar(); return false;" aria-label="Contactar por WhatsApp">
-        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <a href="#" id="whatsapp-float"
+        onclick="contactar(); return false;"
+        aria-label="Contactar por WhatsApp">
+
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+
             <path d="M16.004 3C9.374 3 4 8.374 4 15.004c0 2.42.71 4.675 1.934 6.573L4 29l7.59-1.9a11.93 11.93 0 0 0 4.414.837h.005C22.64 27.937 28 22.563 28 15.933 28 9.303 22.634 3 16.004 3zm0 21.73h-.004a9.9 9.9 0 0 1-5.05-1.384l-.362-.215-3.75.939.998-3.655-.236-.375a9.86 9.86 0 0 1-1.52-5.276c0-5.47 4.454-9.925 9.928-9.925 2.652 0 5.144 1.034 7.018 2.91a9.86 9.86 0 0 1 2.906 7.02c0 5.47-4.456 9.961-9.928 9.961zm5.44-7.43c-.298-.15-1.76-.868-2.033-.967-.273-.1-.472-.149-.67.15-.198.298-.767.967-.94 1.165-.173.198-.347.223-.644.075-.298-.15-1.258-.464-2.397-1.48-.886-.79-1.484-1.766-1.658-2.064-.173-.298-.018-.459.13-.608.134-.134.298-.347.447-.52.15-.174.198-.298.298-.497.1-.198.05-.372-.025-.52-.075-.15-.67-1.614-.918-2.212-.242-.58-.487-.502-.67-.512l-.57-.01c-.198 0-.52.075-.792.372-.273.298-1.04 1.017-1.04 2.48s1.065 2.877 1.213 3.075c.15.198 2.097 3.2 5.08 4.49.71.306 1.263.49 1.694.627.712.227 1.36.195 1.872.118.571-.085 1.76-.72 2.008-1.414.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
+
         </svg>
     </a>
 
+
     <script src="script.js"></script>
+
 </body>
 </html>
