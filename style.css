@@ -58,43 +58,48 @@ section[id] {
 
 
 /* ========================================
-   ENCABEZADO
+   ENCABEZADO (LOGO + BARRA AL LADO)
 ======================================== */
 
 .navbar {
-    min-height: 85px;
-    padding: 0 7%;
+    height: 85px;
+    padding: 0 5%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 35px;
-    background: #fff;
+    gap: 30px;
+    background: #0f0f0f;
     position: sticky;
     top: 0;
     z-index: 100;
+    border-bottom: 1px solid #0e0d0d;
 }
 
-.navbar .logo {
+.navbar-top {
+    display: flex;
+    align-items: center;
     flex-shrink: 0;
 }
 
 .navbar .logo img {
-    height: 80px;
+    height: 60px;
     width: auto;
-    max-width: 180px;
+    max-width: 140px;
     display: block;
     object-fit: contain;
 }
 
 
-/* Franja de mensajes animados */
+/* Franja de mensajes animados integrada al header */
 
-.announcement {
+.announcement-bar {
     flex: 1;
-    max-width: 650px;
     overflow: hidden;
-    white-space: nowrap;
-    position: relative;
+    background: #f7f6f4; /* Acorde al color de fondo general */
+    color: #333;
+    padding: 10px 0;
+    border-radius: 4px;
+    border: 1px solid #eae5de;
 }
 
 .announcement-track {
@@ -108,17 +113,18 @@ section[id] {
     font-size: 11px;
     font-weight: 700;
     letter-spacing: 2px;
-    padding: 0 28px;
-    color: #333;
+    padding: 0 24px;
+    color: #444;
+    white-space: nowrap;
 }
 
 .announcement-track span::after {
     content: "✦";
-    margin-left: 45px;
-    color: #999;
+    margin-left: 24px;
+    color: #a8a29e;
 }
 
-.announcement:hover .announcement-track {
+.announcement-bar:hover .announcement-track {
     animation-play-state: paused;
 }
 
@@ -126,7 +132,6 @@ section[id] {
     from {
         transform: translateX(0);
     }
-
     to {
         transform: translateX(-50%);
     }
@@ -138,70 +143,43 @@ section[id] {
 ======================================== */
 
 .hero {
-    min-height: 650px;
-    padding: 80px 8%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 40px;
-    background: #e8e5df;
+    width: 100%;
+    height: calc(100vh - 85px); /* Ocupa toda la pantalla restando la altura del header */
+    padding: 0;
+    display: flex;
+    background: #171717;
 }
-
-.hero-content {
-    max-width: 600px;
-}
-
-.hero-small {
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 3px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    font-size: clamp(45px, 6vw, 80px);
-    line-height: .95;
-    letter-spacing: -4px;
-}
-
-.hero h1 span {
-    display: block;
-    font-weight: 400;
-}
-
-.hero-text {
-    margin-top: 30px;
-    max-width: 500px;
-    line-height: 1.7;
-    color: #555;
-}
-
-
-/* Imagen temporal de portada */
 
 .hero-image {
+    width: 100%;
+    height: 100%;
     display: flex;
-    justify-content: center;
-    align-items: center;
 }
 
 .shirt-placeholder {
-    width: 330px;
-    height: 390px;
+    width: 100%;
+    height: 100%;
     background: #171717;
     display: flex;
     justify-content: center;
     align-items: center;
-    transform: rotate(3deg);
-    box-shadow: 25px 25px 0 #d2cec5;
+    overflow: hidden;
+    transform: none;
+    box-shadow: none;
+    border-radius: 0;
 }
 
-.shirt-placeholder img {
+.shirt-placeholder video {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: cover; /* Se ajusta cubriendo todo el espacio sin deformarse */
     display: block;
-    border-radius: 4px;
+}
+
+@media (max-width: 550px) {
+    .hero {
+        height: 60vh; /* Altura adaptable para celulares */
+    }
 }
 
 
@@ -712,24 +690,23 @@ footer small {
 
 
 /* ========================================
-   RESPONSIVE - TABLETS
+   RESPONSIVE - TABLETS Y CELULARES
 ======================================== */
 
 @media (max-width: 900px) {
-
     .navbar {
-        padding-inline: 5%;
-        gap: 20px;
+        padding-inline: 4%;
+        gap: 15px;
     }
 
     .navbar .logo img {
-        height: 64px;
-        max-width: 150px;
+        height: 50px;
+        max-width: 110px;
     }
 
     .announcement-track span {
         font-size: 10px;
-        padding-inline: 18px;
+        padding-inline: 16px;
     }
 
     .hero {
@@ -743,49 +720,35 @@ footer small {
         margin-right: auto;
     }
 
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
     .idea-container {
         grid-template-columns: 1fr;
         gap: 40px;
-    }
-
-    .idea-form-box {
-        padding: 25px;
     }
 
     .footer-top {
         grid-template-columns: 1fr 1fr;
         row-gap: 40px;
     }
-
-    .footer-brand p {
-        max-width: none;
-    }
 }
 
-
-/* ========================================
-   RESPONSIVE - CELULARES
-======================================== */
-
 @media (max-width: 550px) {
-
     section {
         padding: 70px 6%;
     }
 
     .navbar {
-        min-height: 72px;
-        padding-inline: 16px;
-        gap: 12px;
+        height: 72px;
+        padding-inline: 12px;
+        gap: 10px;
     }
 
     .navbar .logo img {
-        height: 56px;
-        max-width: 115px;
+        height: 44px;
+        max-width: 90px;
+    }
+
+    .announcement-bar {
+        padding: 8px 0;
     }
 
     .announcement-track span {
@@ -795,48 +758,15 @@ footer small {
     }
 
     .announcement-track span::after {
-        margin-left: 20px;
-    }
-
-    .hero {
-        min-height: auto;
-        padding: 60px 6%;
-        gap: 42px;
-    }
-
-    .hero h1 {
-        font-size: clamp(38px, 10vw, 52px);
-        letter-spacing: -1.8px;
-    }
-
-    .hero-small {
-        font-size: 10px;
-        letter-spacing: 2px;
+        margin-left: 14px;
     }
 
     .shirt-placeholder {
-        width: 250px;
         height: 300px;
-    }
-
-    .section-title h2 {
-        font-size: clamp(28px, 8vw, 36px);
     }
 
     .cases-grid {
         grid-template-columns: 1fr;
-    }
-
-    .case-image {
-        height: 230px;
-    }
-
-    .idea-section {
-        padding: 70px 6%;
-    }
-
-    .idea-form-box {
-        padding: 20px;
     }
 
     .sizes-container {
@@ -844,45 +774,13 @@ footer small {
         gap: 24px;
     }
 
-    .size-table-box {
-        padding: 15px;
-        overflow-x: auto;
-    }
-
-    .size-table th,
-    .size-table td {
-        padding: 10px 6px;
-        font-size: 12px;
-    }
-
-    footer {
-        padding: 60px 6% 0;
-    }
-
     .footer-top {
         grid-template-columns: 1fr;
         text-align: center;
     }
 
-    .footer-brand p {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
     .socials {
         justify-content: center;
-    }
-
-    .footer-contact p {
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    #whatsapp-float {
-        width: 54px;
-        height: 54px;
-        right: 16px;
-        bottom: 16px;
     }
 }
 
@@ -892,81 +790,11 @@ footer small {
 ======================================== */
 
 @media (prefers-reduced-motion: reduce) {
-
     *,
     *::before,
     *::after {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
-    }
-}
-
-/* ENCABEZADO Y BARRA ANIMADA */
-
-.navbar {
-    height: auto;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    background: #fff;
-}
-
-.navbar-top {
-    height: 85px;
-    padding: 0 7%;
-    display: flex;
-    align-items: center;
-}
-
-.announcement-bar {
-    width: 100%;
-    overflow: hidden;
-    background: #171717;
-    color: white;
-    padding: 13px 0;
-}
-
-.announcement-track {
-    display: flex;
-    align-items: center;
-    gap: 45px;
-    width: max-content;
-    animation: moverAnuncios 25s linear infinite;
-}
-
-.announcement-track span {
-    white-space: nowrap;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-@keyframes moverAnuncios {
-    from {
-        transform: translateX(0);
-    }
-
-    to {
-        transform: translateX(-50%);
-    }
-}
-
-/* VERSIÓN MÓVIL */
-
-@media (max-width: 550px) {
-    .navbar-top {
-        height: 72px;
-        padding: 0 16px;
-    }
-
-    .announcement-track {
-        gap: 30px;
-        animation-duration: 20s;
-    }
-
-    .announcement-track span {
-        font-size: 10px;
     }
 }
