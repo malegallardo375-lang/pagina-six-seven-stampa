@@ -1,12 +1,13 @@
+
 "use strict";
 
 // ========================================
 // CONFIGURACIÓN
 // ========================================
 
-// Reemplazá este valor por el número real de WhatsApp.
-// Formato internacional, solo números, sin + ni espacios.
-const WHATSAPP_NUMERO = "549XXXXXXXXXX";
+// Número de WhatsApp en formato internacional,
+// solo números, sin + ni espacios.
+const WHATSAPP_NUMERO = "5493518167210";
 
 
 // ========================================
@@ -91,6 +92,8 @@ function enviarIdea(event) {
 
 document.addEventListener("DOMContentLoaded", () => {
 
+    // ACTUALIZAR NOMBRE DEL ARCHIVO
+
     const archivoInput = obtenerElemento("archivo");
     const archivoLabel = document.querySelector(".file-label span");
 
@@ -103,5 +106,36 @@ document.addEventListener("DOMContentLoaded", () => {
             : "Subí tu logo o referencia (Opcional)";
 
     });
+
+
+    // ========================================
+    // HERO CAROUSEL AUTOMÁTICO
+    // ========================================
+
+    const slides = document.querySelectorAll(".hero-slide");
+
+    if (slides.length > 1) {
+
+        let indiceActual = 0;
+
+        // Dejar visible solamente la primera imagen
+        slides.forEach((slide, indice) => {
+            slide.classList.toggle("is-active", indice === 0);
+        });
+
+        // Cambiar automáticamente cada 5 segundos
+        setInterval(() => {
+
+            slides[indiceActual].classList.remove("is-active");
+
+            indiceActual = (indiceActual + 1) % slides.length;
+
+            slides[indiceActual].classList.add("is-active");
+
+        }, 5000);
+
+    } else {
+        console.warn("El carrusel necesita al menos dos elementos con la clase .hero-slide");
+    }
 
 });
