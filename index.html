@@ -19,20 +19,21 @@
     <!-- ENCABEZADO -->
     
         <!-- BARRA ANIMADA -->
+        <header class="site-header">
         <div class="announcement-bar">
             <div class="announcement-track">
                 <span>ENVÍOS A TODO EL PAÍS</span>
-                <span>✦</span>
+                <span class="separator" aria-hidden="true">✦</span>
                 <span>DISEÑOS PERSONALIZADOS</span>
-                <span>✦</span>
+                <span class="separator" aria-hidden="true">✦</span>
                 <span>ESTAMPADOS A MEDIDA</span>
-                <span>✦</span>
+                <span class="separator" aria-hidden="true">✦</span>
                 <span>ENVÍOS A TODO EL PAÍS</span>
-                <span>✦</span>
+                <span class="separator" aria-hidden="true">✦</span>
                 <span>DISEÑOS PERSONALIZADOS</span>
-                <span>✦</span>
+                <span class="separator" aria-hidden="true">✦</span>
                 <span>ESTAMPADOS A MEDIDA</span>
-                <span>✦</span>
+                <span class="separator" aria-hidden="true">✦</span>
             </div>
         </div>
     </header>
@@ -65,93 +66,122 @@
 
 
         <!-- CLIENTES Y CASOS REALES -->
-        <section class="cases" id="casos">
+        <section class="cases" id="casos" aria-labelledby="casos-title">
 
             <div class="section-title">
                 <p>NUESTROS TRABAJOS</p>
-                <h2>Clientes que confían en nosotros</h2>
+                <h2 id="casos-title">Clientes que confían en nosotros</h2>
             </div>
 
-            <div class="cases-grid">
+            <div class="cases-carousel" id="cases-carousel"
+                role="region" aria-roledescription="carrusel"
+                aria-label="Trabajos realizados">
 
-                <article class="case-card">
-                    <div class="case-image">
-                        <img src="img/prointek.jpeg" alt="Chalecos reflectivos Prointek">
-                    </div>
+                <div class="cases-viewport">
+                    <div class="cases-track" id="cases-track">
 
-                    <div class="case-info">
-                        <span>ROPA DE TRABAJO</span>
-                        <h3>Indumentaria Prointek Ingeniería</h3>
-                        <p>
-                            Desarrollamos chalecos reflectivos de alta visibilidad
-                            con estampa institucional duradera. Garantizamos
-                            seguridad y presencia de marca para su personal técnico.
-                        </p>
-                    </div>
-                </article>
+                        <article class="case-card" data-offset="0" tabindex="0"
+                            role="group" aria-roledescription="diapositiva"
+                            aria-label="1 de 5: Indumentaria Prointek Ingeniería">
 
-                <article class="case-card">
-                    <div class="case-image">
-                        <img src="img/centro-motor.jpeg" alt="Remera Centro Motor Toyota">
-                    </div>
+                            <div class="case-image">
+                                <img src="img/prointek.jpeg" alt="Chalecos reflectivos Prointek"
+                                    loading="lazy" decoding="async">
+                            </div>
 
-                    <div class="case-info">
-                        <span>CORPORATIVO</span>
-                        <h3>Remeras Staff Centro Motor</h3>
-                        <p>
-                            Producción de remeras premium de algodón para el equipo
-                            de Toyota Gazoo Racing Argentina. Estampas con excelente
-                            definición y fidelidad de los colores oficiales.
-                        </p>
-                    </div>
-                </article>
+                            <div class="case-info">
+                                <span>ROPA DE TRABAJO</span>
+                                <h3>Indumentaria Prointek Ingeniería</h3>
+                                <p>Chalecos reflectivos con estampa institucional.</p>
+                            </div>
+                        </article>
 
-                <article class="case-card">
-                    <div class="case-image">
-                        <img src="img/bebe-camino.jpeg" alt="Remeras personalizadas Bebé en camino">
-                    </div>
+                        <article class="case-card" data-offset="far" tabindex="-1"
+                            role="group" aria-roledescription="diapositiva"
+                            aria-label="2 de 5: Remeras Staff Centro Motor">
 
-                    <div class="case-info">
-                        <span>EVENTOS &amp; REGALOS</span>
-                        <h3>Diseño familiar “Bebé en camino”</h3>
-                        <p>
-                            Creamos remeras personalizadas con ilustraciones a todo
-                            color para ocasiones especiales. Ideales para sesiones
-                            fotográficas familiares.
-                        </p>
-                    </div>
-                </article>
+                            <div class="case-image">
+                                <img src="img/centro-motor.jpeg" alt="Remera Centro Motor Toyota"
+                                    loading="lazy" decoding="async">
+                            </div>
 
-                <article class="case-card">
-                    <div class="case-image">
-                        <img src="img/super-hielo.jpeg" alt="Buzo Super Hielo">
-                    </div>
+                            <div class="case-info">
+                                <span>CORPORATIVO</span>
+                                <h3>Remeras Staff Centro Motor</h3>
+                                <p>Remeras premium para el equipo Toyota Gazoo Racing.</p>
+                            </div>
+                        </article>
 
-                    <div class="case-info">
-                        <span>MERCHANDISING</span>
-                        <h3>Buzos personalizados Super Hielo</h3>
-                        <p>
-                            Buzos con frisa de abrigo y estampa trasera de gran
-                            tamaño con logo de mascota corporativa.
-                        </p>
-                    </div>
-                </article>
+                        <article class="case-card" data-offset="far" tabindex="-1"
+                            role="group" aria-roledescription="diapositiva"
+                            aria-label="3 de 5: Diseño familiar “Bebé en camino”">
 
-                <article class="case-card">
-                    <div class="case-image">
-                        <img src="img/cabrones.jpeg" alt="Buzo Moto Quad Cabrones">
-                    </div>
+                            <div class="case-image">
+                                <img src="img/bebe-camino.jpeg" alt="Remeras personalizadas Bebé en camino"
+                                    loading="lazy" decoding="async">
+                            </div>
 
-                    <div class="case-info">
-                        <span>AGRUPACIONES</span>
-                        <h3>Buzos oficiales Cabrones Moto-Quad</h3>
-                        <p>
-                            Indumentaria exclusiva para la agrupación de Córdoba,
-                            Argentina. Diseños con detalles en tinta blanca
-                            y naranja sobre prendas oscuras.
-                        </p>
+                            <div class="case-info">
+                                <span>EVENTOS &amp; REGALOS</span>
+                                <h3>Diseño familiar “Bebé en camino”</h3>
+                                <p>Remeras familiares con ilustraciones a todo color.</p>
+                            </div>
+                        </article>
+
+                        <article class="case-card" data-offset="far" tabindex="-1"
+                            role="group" aria-roledescription="diapositiva"
+                            aria-label="4 de 5: Buzos personalizados Super Hielo">
+
+                            <div class="case-image">
+                                <img src="img/super-hielo.jpeg" alt="Buzo Super Hielo"
+                                    loading="lazy" decoding="async">
+                            </div>
+
+                            <div class="case-info">
+                                <span>MERCHANDISING</span>
+                                <h3>Buzos personalizados Super Hielo</h3>
+                                <p>Buzos con frisa y estampa trasera de gran tamaño.</p>
+                            </div>
+                        </article>
+
+                        <article class="case-card" data-offset="far" tabindex="-1"
+                            role="group" aria-roledescription="diapositiva"
+                            aria-label="5 de 5: Buzos oficiales Cabrones Moto-Quad">
+
+                            <div class="case-image">
+                                <img src="img/cabrones.jpeg" alt="Buzo Moto Quad Cabrones"
+                                    loading="lazy" decoding="async">
+                            </div>
+
+                            <div class="case-info">
+                                <span>AGRUPACIONES</span>
+                                <h3>Buzos oficiales Cabrones Moto-Quad</h3>
+                                <p>Buzos oficiales para la agrupación de Córdoba.</p>
+                            </div>
+                        </article>
+
                     </div>
-                </article>
+                </div>
+
+                <div class="cases-controls">
+                    <div class="cases-dots" data-cases-dots aria-label="Elegir trabajo"></div>
+                </div>
+
+                <div class="cases-lightbox" id="cases-lightbox" role="dialog"
+                    aria-modal="true" aria-label="Imagen ampliada del trabajo" hidden>
+
+                    <button type="button" class="cases-lightbox-back" data-cases-close>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="1.8" stroke-linecap="round"
+                            stroke-linejoin="round" aria-hidden="true">
+                            <path d="M15 18l-6-6 6-6"/>
+                        </svg>
+                        Volver
+                    </button>
+
+                    <img class="cases-lightbox-image" id="cases-lightbox-image" alt="">
+
+                </div>
 
             </div>
         </section>
@@ -352,8 +382,8 @@
 
                 <div class="socials">
 
-                    <a href="#" target="_blank" rel="noopener noreferrer"
-                        aria-label="Instagram" onclick="return false;">
+                    <a href="https://www.instagram.com/six_seven_stampa/" target="_blank"
+                        rel="noopener noreferrer" aria-label="Instagram">
 
                         <svg viewBox="0 0 24 24" fill="none"
                             stroke="currentColor" stroke-width="1.6"
@@ -374,4 +404,63 @@
                         <svg viewBox="0 0 32 32" fill="currentColor"
                             stroke="none" aria-hidden="true">
 
-                            <path d="M16.004 3C9.374 3 4 8.374 4 15.004c0 2.42.71 4.675 1.934 6.573L4 29l7.59-1.9a11.93 11.93 0 0 0 4.414.837h.005C22.64 27.937 28 22.563 28 15.933 28 9.303 22.634 3 16.004 3zm0 21.73h-.004a9.9 9.9 0 0 1-5.05-1.384l-.362-.215-3.75.939.998-3.655-.236-.375a9.86 9.86 0 0 1-1.52-5.276c0-5.47 4.454-9.925 9.928-9.925 2.652 0 5.144 1.034 7.018 2.91a9.86 9.86 0 0 1 2.906 7.02c0 5.47-4.456
+                            <path d="M16.004 3C9.374 3 4 8.374 4 15.004c0 2.42.71 4.675 1.934 6.573L4 29l7.59-1.9a11.93 11.93 0 0 0 4.414.837h.005C22.64 27.937 28 22.563 28 15.933 28 9.303 22.634 3 16.004 3zm0 21.73h-.004a9.9 9.9 0 0 1-5.05-1.384l-.362-.215-3.75.939.998-3.655-.236-.375a9.86 9.86 0 0 1-1.52-5.276c0-5.47 4.454-9.925 9.928-9.925 2.652 0 5.144 1.034 7.018 2.91a9.86 9.86 0 0 1 2.906 7.02c0 5.47-4.4569.961-9.928 9.961zm5.44-7.43c-.298-.15-1.76-.868-2.033-.967-.273-.1-.472-.149-.67.15-.198.298-.767.967-.94 1.165-.173.198-.347.223-.644.075-.298-.15-1.258-.464-2.397-1.48-.886-.79-1.484-1.766-1.658-2.064-.173-.298-.018-.459.13-.608.134-.134.298-.347.447-.52.15-.174.198-.298.298-.497.1-.198.05-.372-.025-.52-.075-.15-.67-1.614-.918-2.212-.242-.58-.487-.502-.67-.512l-.57-.01c-.198 0-.52.075-.792.372-.273.298-1.04 1.017-1.04 2.48s1.065 2.877 1.213 3.075c.15.198 2.097 3.2 5.08 4.49.71.306 1.263.49 1.694.627.712.227 1.36.195 1.872.118.571-.085 1.76-.72 2.008-1.414.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
+
+                        </svg>
+                    </a>
+
+                </div>
+            </div>
+
+
+            <div class="footer-contact">
+
+                <h4>Contacto</h4>
+
+                <p>
+                    ¿Tenés una idea? Escribinos y te ayudamos
+                    a hacerla realidad.
+                </p>
+
+                <button class="footer-whatsapp" type="button" onclick="contactar()">
+
+                    <svg viewBox="0 0 24 24" fill="none"
+                        stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round"
+                        aria-hidden="true">
+
+                        <path d="M21 11.5a7.5 7.5 0 0 1-7.5 7.5c-1.1 0-2.1-.2-3.1-.6L4 20l1.4-4A7.5 7.5 0 1 1 21 11.5Z"/>
+
+                    </svg>
+
+                    Escribinos
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+            <small>© 2026 Six Seven Stampa. Todos los derechos reservados.</small>
+        </div>
+
+    </footer>
+
+
+    <!-- WHATSAPP FLOTANTE -->
+    <a href="#" id="whatsapp-float"
+        onclick="contactar(); return false;"
+        aria-label="Contactar por WhatsApp">
+
+        <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg"
+            aria-hidden="true">
+
+            <path d="M16.004 3C9.374 3 4 8.374 4 15.004c0 2.42.71 4.675 1.934 6.573L4 29l7.59-1.9a11.93 11.93 0 0 0 4.414.837h.005C22.64 27.937 28 22.563 28 15.933 28 9.303 22.634 3 16.004 3zm0 21.73h-.004a9.9 9.9 0 0 1-5.05-1.384l-.362-.215-3.75.939.998-3.655-.236-.375a9.86 9.86 0 0 1-1.52-5.276c0-5.47 4.454-9.925 9.928-9.925 2.652 0 5.144 1.034 7.018 2.91a9.86 9.86 0 0 1 2.906 7.02c0 5.47-4.456 9.961-9.928 9.961zm5.44-7.43c-.298-.15-1.76-.868-2.033-.967-.273-.1-.472-.149-.67.15-.198.298-.767.967-.94 1.165-.173.198-.347.223-.644.075-.298-.15-1.258-.464-2.397-1.48-.886-.79-1.484-1.766-1.658-2.064-.173-.298-.018-.459.13-.608.134-.134.298-.347.447-.52.15-.174.198-.298.298-.497.1-.198.05-.372-.025-.52-.075-.15-.67-1.614-.918-2.212-.242-.58-.487-.502-.67-.512l-.57-.01c-.198 0-.52.075-.792.372-.273.298-1.04 1.017-1.04 2.48s1.065 2.877 1.213 3.075c.15.198 2.097 3.2 5.08 4.49.71.306 1.263.49 1.694.627.712.227 1.36.195 1.872.118.571-.085 1.76-.72 2.008-1.414.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347z"/>
+
+        </svg>
+    </a>
+
+</body>
+</html>

@@ -42,6 +42,232 @@ function contactar() {
 
 
 // ========================================
+// CARRUSEL COVERFLOW DE TRABAJOS
+// ========================================
+
+function inicializarCarruselCasos() {
+
+    const carousel = obtenerElemento("cases-carousel");
+    const track = obtenerElemento("cases-track");
+
+    if (!carousel || !track) return;
+
+    const cards = Array.from(track.querySelectorAll(".case-card"));
+
+    if (cards.length === 0) return;
+
+    const dotsContainer = carousel.querySelector("[data-cases-dots]");
+    const viewport = carousel.querySelector(".cases-viewport");
+    const controls = carousel.querySelector(".cases-controls");
+    const lightbox = obtenerElemento("cases-lightbox");
+    const lightboxImage = obtenerElemento("cases-lightbox-image");
+    const closeBtn = carousel.querySelector("[data-cases-close]");
+
+    const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const INTERVALO = 4500;
+
+    let indiceActivo = 0;
+    let lightboxAbierto = false;
+    let temporizador = null;
+
+    const titulos = cards.map((card, index) => {
+        const titulo = card.querySelector("h3")?.textContent.trim();
+        return titulo || `Trabajo ${index + 1}`;
+    });
+
+    const dots = cards.map((card, index) => {
+
+        const dot = document.createElement("button");
+
+        dot.type = "button";
+        dot.className = "cases-dot";
+        dot.setAttribute("aria-label", `Ver trabajo: ${titulos[index]}`);
+
+        dot.addEventListener("click", () => seleccionar(index));
+
+        dotsContainer?.appendChild(dot);
+
+        return dot;
+    });
+
+    function actualizarDiapositivas() {
+
+        const total = cards.length;
+
+        cards.forEach((card, index) => {
+
+            let offset = index - indiceActivo;
+
+            if (offset > total / 2) offset -= total;
+            if (offset < -total / 2) offset += total;
+
+            const esActiva = offset === 0;
+            const esVisible = Math.abs(offset) <= 1;
+
+            card.dataset.offset = esVisible ? String(offset) : "far";
+            card.classList.toggle("is-active", esActiva);
+            card.tabIndex = esVisible ? 0 : -1;
+            card.setAttribute("aria-hidden", esVisible ? "false" : "true");
+
+            if (esActiva) {
+                card.setAttribute("aria-current", "true");
+            } else {
+                card.removeAttribute("aria-current");
+            }
+
+            card.setAttribute(
+                "aria-label",
+                `${index + 1} de ${total}: ${titulos[index]}. Ver imagen ampliada.`
+            );
+        });
+
+        dots.forEach((dot, index) => {
+
+            const esActivo = index === indiceActivo;
+
+            dot.classList.toggle("is-active", esActivo);
+
+            if (esActivo) {
+                dot.setAttribute("aria-current", "true");
+            } else {
+                dot.removeAttribute("aria-current");
+            }
+        });
+    }
+
+    function actualizarAutoplay() {
+
+        const debeReproducir =
+            cards.length > 1 &&
+            !lightboxAbierto &&
+            !movimientoReducido.matches &&
+            !document.hidden;
+
+        if (temporizador !== null) {
+            window.clearInterval(temporizador);
+            temporizador = null;
+        }
+
+        if (debeReproducir) {
+            temporizador = window.setInterval(() => {
+
+                const total = cards.length;
+
+                indiceActivo = (indiceActivo + 1) % total;
+
+                actualizarDiapositivas();
+
+            }, INTERVALO);
+        }
+    }
+
+    function seleccionar(indice) {
+
+        const total = cards.length;
+
+        indiceActivo = ((indice % total) + total) % total;
+
+        actualizarDiapositivas();
+    }
+
+    function abrirAmpliada(indice) {
+
+        if (!lightbox || !lightboxImage) return;
+
+        const imagen = cards[indice]?.querySelector("img");
+
+        if (!imagen) return;
+
+        indiceActivo = indice;
+        lightboxAbierto = true;
+
+        lightboxImage.src = imagen.currentSrc || imagen.src;
+        lightboxImage.alt = imagen.alt;
+
+        actualizarDiapositivas();
+
+        lightbox.hidden = false;
+        carousel.classList.add("is-zoomed");
+        document.body.classList.add("cases-lightbox-open");
+
+        if (viewport) viewport.inert = true;
+        if (controls) controls.inert = true;
+
+        actualizarAutoplay();
+        closeBtn?.focus();
+    }
+
+    function cerrarAmpliada() {
+
+        if (!lightboxAbierto || !lightbox) return;
+
+        lightbox.hidden = true;
+        lightboxAbierto = false;
+
+        carousel.classList.remove("is-zoomed");
+        document.body.classList.remove("cases-lightbox-open");
+
+        if (viewport) viewport.inert = false;
+        if (controls) controls.inert = false;
+
+        cards[indiceActivo]?.focus({ preventScroll: true });
+
+        // Al volver, el carrusel retoma su movimiento automático.
+        actualizarAutoplay();
+    }
+
+    cards.forEach((card, index) => {
+
+        card.addEventListener("click", () => abrirAmpliada(index));
+
+        card.addEventListener("keydown", (event) => {
+
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                abrirAmpliada(index);
+            }
+        });
+    });
+
+    document.addEventListener("visibilitychange", actualizarAutoplay);
+
+    closeBtn?.addEventListener("click", cerrarAmpliada);
+
+    lightbox?.addEventListener("click", (event) => {
+        if (event.target === lightbox) cerrarAmpliada();
+    });
+
+    lightbox?.addEventListener("keydown", (event) => {
+
+        if (event.key === "Tab") {
+            event.preventDefault();
+            closeBtn?.focus();
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+
+        if (event.key === "Escape" && lightboxAbierto) {
+            event.preventDefault();
+            cerrarAmpliada();
+        }
+    });
+
+    if (typeof movimientoReducido.addEventListener === "function") {
+        movimientoReducido.addEventListener("change", actualizarAutoplay);
+    }
+
+    if (cards.length <= 1 && dotsContainer) {
+        dotsContainer.hidden = true;
+    }
+
+    actualizarDiapositivas();
+    actualizarAutoplay();
+}
+
+
+// ========================================
 // FORMULARIO DE PERSONALIZACIÓN
 // ========================================
 
@@ -137,5 +363,12 @@ document.addEventListener("DOMContentLoaded", () => {
     } else {
         console.warn("El carrusel necesita al menos dos elementos con la clase .hero-slide");
     }
+
+
+    // ========================================
+    // CARRUSEL DE TRABAJOS
+    // ========================================
+
+    inicializarCarruselCasos();
 
 });

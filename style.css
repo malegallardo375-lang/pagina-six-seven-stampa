@@ -90,38 +90,46 @@ section[id] {
 }
 
 
-/* Franja de mensajes animados integrada al header */
+/* Franja de mensajes animados */
+
+.site-header {
+    padding: 10px 4%;
+    background: var(--color-fondo);
+}
 
 .announcement-bar {
-    flex: 1;
     overflow: hidden;
-    background: #f7f6f4; /* Acorde al color de fondo general */
-    color: #333;
-    padding: 10px 0;
-    border-radius: 4px;
-    border: 1px solid #eae5de;
+    background: linear-gradient(90deg, #141414 0%, #23211e 50%, #141414 100%);
+    color: #f7f6f4;
+    padding: 11px 0;
+    border-radius: 999px;
+    border: 1px solid rgba(210, 206, 197, .18);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, .12);
 }
 
 .announcement-track {
     display: flex;
     align-items: center;
     width: max-content;
-    animation: desplazamiento 25s linear infinite;
+    will-change: transform;
+    animation: desplazamiento 28s linear infinite;
 }
 
 .announcement-track span {
     font-size: 11px;
     font-weight: 700;
-    letter-spacing: 2px;
-    padding: 0 24px;
-    color: #444;
+    letter-spacing: 2.2px;
+    padding: 0 26px;
+    color: #f5f3ef;
     white-space: nowrap;
 }
 
-.announcement-track span::after {
-    content: "✦";
-    margin-left: 24px;
-    color: #a8a29e;
+.announcement-track .separator {
+    padding: 0;
+    font-size: 9px;
+    letter-spacing: 0;
+    color: var(--color-acento);
+    opacity: .85;
 }
 
 .announcement-bar:hover .announcement-track {
@@ -209,36 +217,113 @@ section {
 
 
 /* ========================================
-   CLIENTES Y TRABAJOS
+   CLIENTES Y TRABAJOS — CARRUSEL COVERFLOW
 ======================================== */
 
 .cases {
     background: #f7f6f4;
+    overflow: hidden;
+    padding-inline: 4%;
 }
 
-.cases-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 25px;
+.cases .section-title {
+    margin-bottom: 30px;
+}
+
+.cases-carousel {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+
+.cases-carousel [hidden] {
+    display: none !important;
+}
+
+.cases-viewport {
+    position: relative;
+    height: 660px;
+    perspective: 1800px;
+    perspective-origin: 50% 45%;
+    overflow: hidden;
+}
+
+.cases-track {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
 }
 
 .case-card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: clamp(320px, 38vw, 520px);
+    margin: 0;
     background: white;
-    border-radius: 8px;
+    border-radius: 12px;
     overflow: hidden;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .04);
-    display: flex;
-    flex-direction: column;
-    transition: transform var(--transicion), box-shadow var(--transicion);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, .12);
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-50%, -50%, -200px) scale(.7);
+    transition:
+        transform .75s cubic-bezier(.22, .61, .36, 1),
+        opacity .55s ease,
+        box-shadow .4s ease,
+        filter .55s ease;
+    will-change: transform, opacity;
+    backface-visibility: hidden;
+    user-select: none;
 }
 
-.case-card:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 12px 28px rgba(0, 0, 0, .08);
+.case-card[data-offset="0"] {
+    transform: translate3d(-50%, -50%, 40px) rotateY(0deg) scale(1);
+    opacity: 1;
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 5;
+    filter: none;
+    box-shadow: 0 22px 50px rgba(0, 0, 0, .2);
+}
+
+.case-card[data-offset="-1"] {
+    transform:
+        translate3d(calc(-50% - 58%), -50%, -110px)
+        rotateY(28deg)
+        scale(.84);
+    opacity: .88;
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 4;
+    filter: saturate(.85) brightness(.94);
+}
+
+.case-card[data-offset="1"] {
+    transform:
+        translate3d(calc(-50% + 58%), -50%, -110px)
+        rotateY(-28deg)
+        scale(.84);
+    opacity: .88;
+    pointer-events: auto;
+    cursor: pointer;
+    z-index: 4;
+    filter: saturate(.85) brightness(.94);
+}
+
+.case-card[data-offset="far"] {
+    opacity: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.case-card:focus-visible {
+    outline: 3px solid #8b8171;
+    outline-offset: 4px;
 }
 
 .case-image {
-    height: 250px;
+    height: 400px;
     background: #dedbd5;
     overflow: hidden;
 }
@@ -246,17 +331,13 @@ section {
 .case-image img {
     width: 100%;
     height: 100%;
+    display: block;
     object-fit: cover;
-    transition: transform .3s ease;
-}
-
-.case-card:hover .case-image img {
-    transform: scale(1.04);
+    pointer-events: none;
 }
 
 .case-info {
-    padding: 25px;
-    flex-grow: 1;
+    padding: 20px 24px 22px;
 }
 
 .case-info span {
@@ -265,19 +346,243 @@ section {
     font-weight: 700;
     color: #777;
     display: block;
-    margin-bottom: 8px;
+    margin-bottom: 6px;
 }
 
 .case-info h3 {
     font-size: 18px;
-    margin-bottom: 10px;
+    line-height: 1.25;
+    margin-bottom: 6px;
     color: #111;
 }
 
 .case-info p {
     color: #555;
-    line-height: 1.6;
-    font-size: 13.5px;
+    line-height: 1.5;
+    font-size: 13px;
+}
+
+.cases-controls {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.cases-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.cases-dot {
+    width: 22px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    background: transparent;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.cases-dot::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 999px;
+    background: #c9c3b8;
+    transition: width .25s ease, background-color .25s ease;
+}
+
+.cases-dot:hover::after {
+    background: #8b8171;
+}
+
+.cases-dot.is-active::after,
+.cases-dot[aria-current="true"]::after {
+    width: 22px;
+    background: #111;
+}
+
+/* Vista ampliada de una fotografía */
+
+body.cases-lightbox-open {
+    overflow: hidden;
+}
+
+.cases-carousel.is-zoomed .cases-viewport,
+.cases-carousel.is-zoomed .cases-controls {
+    visibility: hidden;
+}
+
+.cases-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 84px 4% 32px;
+    background: #0f0f0f;
+    animation: casesLightboxIn .3s ease both;
+}
+
+.cases-lightbox[hidden] {
+    display: none !important;
+}
+
+.cases-lightbox-back {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 999px;
+    background: white;
+    color: #111;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+}
+
+.cases-lightbox-back:hover {
+    background: #e5e5e5;
+}
+
+.cases-lightbox-back svg {
+    width: 18px;
+    height: 18px;
+}
+
+.cases-lightbox-image {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: min(1180px, 94vw);
+    max-height: calc(100vh - 140px);
+    object-fit: contain;
+    border-radius: 10px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, .55);
+    animation: casesImageIn .45s cubic-bezier(.22, .61, .36, 1) both;
+}
+
+@keyframes casesLightboxIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes casesImageIn {
+    from {
+        opacity: 0;
+        transform: scale(.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 900px) {
+    .cases-viewport {
+        height: 580px;
+        perspective: 1500px;
+    }
+
+    .case-card {
+        width: min(64vw, 430px);
+    }
+
+    .case-image {
+        height: 320px;
+    }
+
+    .case-card[data-offset="-1"] {
+        transform:
+            translate3d(calc(-50% - 48%), -50%, -110px)
+            rotateY(26deg)
+            scale(.84);
+    }
+
+    .case-card[data-offset="1"] {
+        transform:
+            translate3d(calc(-50% + 48%), -50%, -110px)
+            rotateY(-26deg)
+            scale(.84);
+    }
+}
+
+@media (max-width: 550px) {
+    .cases {
+        padding-inline: 3%;
+    }
+
+    .cases-viewport {
+        height: 450px;
+        perspective: 1100px;
+    }
+
+    .case-card {
+        width: min(84vw, 350px);
+        border-radius: 10px;
+    }
+
+    .case-image {
+        height: clamp(220px, 62vw, 285px);
+    }
+
+    .case-info {
+        padding: 16px 18px 18px;
+    }
+
+    .case-info h3 {
+        font-size: 16px;
+    }
+
+    .case-card[data-offset="-1"] {
+        transform:
+            translate3d(calc(-50% - 40%), -50%, -90px)
+            rotateY(24deg)
+            scale(.82);
+        opacity: .74;
+    }
+
+    .case-card[data-offset="1"] {
+        transform:
+            translate3d(calc(-50% + 40%), -50%, -90px)
+            rotateY(-24deg)
+            scale(.82);
+        opacity: .74;
+    }
+
+    .cases-lightbox {
+        padding: 76px 3% 24px;
+    }
+
+    .cases-lightbox-back {
+        top: 16px;
+        padding: 11px 20px;
+    }
+
+    .cases-lightbox-image {
+        max-width: 96vw;
+        max-height: calc(100vh - 130px);
+        border-radius: 8px;
+    }
 }
 
 
@@ -704,9 +1009,17 @@ footer small {
         max-width: 110px;
     }
 
+    .site-header {
+        padding: 8px 4%;
+    }
+
     .announcement-track span {
         font-size: 10px;
-        padding-inline: 16px;
+        padding-inline: 18px;
+    }
+
+    .announcement-track .separator {
+        padding-inline: 0;
     }
 
     .hero {
@@ -747,18 +1060,23 @@ footer small {
         max-width: 90px;
     }
 
+    .site-header {
+        padding: 8px 12px;
+    }
+
     .announcement-bar {
-        padding: 8px 0;
+        padding: 9px 0;
+        border-radius: 14px;
     }
 
     .announcement-track span {
         font-size: 9px;
         letter-spacing: 1px;
-        padding-inline: 12px;
+        padding-inline: 14px;
     }
 
-    .announcement-track span::after {
-        margin-left: 14px;
+    .announcement-track .separator {
+        padding-inline: 0;
     }
 
     .shirt-placeholder {
@@ -796,6 +1114,10 @@ footer small {
         scroll-behavior: auto !important;
         animation-duration: 0.01ms !important;
         transition-duration: 0.01ms !important;
+    }
+
+    .announcement-track {
+        animation: none;
     }
 }
 
