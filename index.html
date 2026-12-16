@@ -21,19 +21,21 @@
         <!-- BARRA ANIMADA -->
         <header class="site-header">
         <div class="announcement-bar">
-            <div class="announcement-track">
-                <span>ENVÍOS A TODO EL PAÍS</span>
-                <span class="separator" aria-hidden="true">✦</span>
-                <span>DISEÑOS PERSONALIZADOS</span>
-                <span class="separator" aria-hidden="true">✦</span>
-                <span>ESTAMPADOS A MEDIDA</span>
-                <span class="separator" aria-hidden="true">✦</span>
-                <span>ENVÍOS A TODO EL PAÍS</span>
-                <span class="separator" aria-hidden="true">✦</span>
-                <span>DISEÑOS PERSONALIZADOS</span>
-                <span class="separator" aria-hidden="true">✦</span>
-                <span>ESTAMPADOS A MEDIDA</span>
-                <span class="separator" aria-hidden="true">✦</span>
+            <div class="announcement-viewport">
+                <div class="announcement-track">
+                    <span class="announcement-item">ENVÍOS A TODO EL PAÍS</span>
+                    <span class="separator" aria-hidden="true"></span>
+                    <span class="announcement-item">DISEÑOS PERSONALIZADOS</span>
+                    <span class="separator" aria-hidden="true"></span>
+                    <span class="announcement-item">ESTAMPADOS A MEDIDA</span>
+                    <span class="separator" aria-hidden="true"></span>
+                    <span class="announcement-item" aria-hidden="true">ENVÍOS A TODO EL PAÍS</span>
+                    <span class="separator" aria-hidden="true"></span>
+                    <span class="announcement-item" aria-hidden="true">DISEÑOS PERSONALIZADOS</span>
+                    <span class="separator" aria-hidden="true"></span>
+                    <span class="announcement-item" aria-hidden="true">ESTAMPADOS A MEDIDA</span>
+                    <span class="separator" aria-hidden="true"></span>
+                </div>
             </div>
         </div>
     </header>
@@ -42,20 +44,69 @@
 
    
 
-<section class="hero hero-carousel" id="inicio">
+<section class="hero" id="inicio" aria-labelledby="hero-title">
 
-    <div class="carousel-track">
+    <div class="hero-inner">
 
-        <div class="hero-slide is-active">
-            <img src="img/hero-1.png" alt="Six Seven Stampa">
+        <div class="hero-copy">
+
+            <p class="hero-kicker">Estampados a medida</p>
+
+            <h1 class="hero-title" id="hero-title">
+                Tu marca<br>
+                Tu identidad<br>
+                <span>Hecha realidad</span>
+            </h1>
+
+            <div class="hero-actions">
+                <a href="#idea-form" class="hero-btn hero-btn--primary">Contanos tu idea</a>
+                <a href="#casos" class="hero-btn hero-btn--secondary">Ver trabajos</a>
+            </div>
+
         </div>
 
-        <div class="hero-slide">
-            <img src="img/hero-2.png" alt="Productos personalizados">
-        </div>
+        <div class="hero-visual">
 
-        <div class="hero-slide">
-            <img src="img/hero-3.png" alt="Logo Six Seven Stampa">
+            <div class="hero-frame" id="hero-frame" role="region" tabindex="0"
+                aria-roledescription="carrusel"
+                aria-label="Productos personalizados Six Seven Stampa. Usá las flechas izquierda y derecha para cambiar de imagen.">
+
+                <div class="hero-slide hero-slide--productos is-active"
+                    role="group" aria-roledescription="diapositiva"
+                    aria-label="1 de 3: Productos personalizados">
+
+                    <img src="img/hero-2.png"
+                        alt="Buzo, remera, bolsa, gorra y chaleco de trabajo personalizados"
+                        fetchpriority="high" decoding="async">
+                </div>
+
+                <div class="hero-slide hero-slide--marca"
+                    role="group" aria-roledescription="diapositiva"
+                    aria-label="2 de 3: Six Seven Stampa" aria-hidden="true">
+
+                    <img src="img/hero-3.png"
+                        alt="Cartel circular con el logo de Six Seven Stampa junto a prendas personalizadas"
+                        decoding="async">
+                </div>
+
+                <div class="hero-slide hero-slide--proceso"
+                    role="group" aria-roledescription="diapositiva"
+                    aria-label="3 de 3: Estampado a medida" aria-hidden="true">
+
+                    <img src="img/hero-1.png"
+                        alt="Remeras negras y blancas personalizadas junto a una prensa térmica y vinilo de corte"
+                        decoding="async">
+                </div>
+
+            </div>
+
+            <div class="hero-visual-footer">
+
+                <div class="hero-dots" data-hero-dots role="group"
+                    aria-label="Elegir imagen de portada"></div>
+
+            </div>
+
         </div>
 
     </div>

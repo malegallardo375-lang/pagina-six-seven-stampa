@@ -270,6 +270,139 @@ function inicializarCarruselCasos() {
 
 
 // ========================================
+// CARRUSEL DE PORTADA
+// ========================================
+
+function inicializarCarruselPortada() {
+
+    const frame = obtenerElemento("hero-frame");
+
+    if (!frame) return;
+
+    const slides = Array.from(frame.querySelectorAll(".hero-slide"));
+
+    if (slides.length === 0) return;
+
+    const dotsContainer = document.querySelector("[data-hero-dots]");
+    const movimientoReducido = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const INTERVALO = 5500;
+
+    let indiceActivo = Math.max(
+        0,
+        slides.findIndex((slide) => slide.classList.contains("is-active"))
+    );
+    let temporizador = null;
+
+    const etiquetas = slides.map((slide, index) => {
+        const etiqueta = slide.getAttribute("aria-label") || "";
+        return etiqueta.replace(/^\d+\s+de\s+\d+:\s*/i, "") || `Imagen ${index + 1}`;
+    });
+
+    const dots = slides.map((slide, index) => {
+
+        if (!dotsContainer) return null;
+
+        const dot = document.createElement("button");
+
+        dot.type = "button";
+        dot.className = "hero-dot";
+        dot.setAttribute("aria-label", `Ver portada: ${etiquetas[index]}`);
+
+        dot.addEventListener("click", () => {
+            seleccionar(index);
+            actualizarAutoplay();
+        });
+
+        dotsContainer.appendChild(dot);
+
+        return dot;
+    });
+
+    function actualizarDiapositivas() {
+
+        slides.forEach((slide, index) => {
+
+            const esActiva = index === indiceActivo;
+
+            slide.classList.toggle("is-active", esActiva);
+            slide.setAttribute("aria-hidden", esActiva ? "false" : "true");
+        });
+
+        dots.forEach((dot, index) => {
+
+            if (!dot) return;
+
+            const esActivo = index === indiceActivo;
+
+            dot.classList.toggle("is-active", esActivo);
+
+            if (esActivo) {
+                dot.setAttribute("aria-current", "true");
+            } else {
+                dot.removeAttribute("aria-current");
+            }
+        });
+    }
+
+    function actualizarAutoplay() {
+
+        const debeReproducir =
+            slides.length > 1 &&
+            !movimientoReducido.matches &&
+            !document.hidden;
+
+        if (temporizador !== null) {
+            window.clearInterval(temporizador);
+            temporizador = null;
+        }
+
+        if (debeReproducir) {
+            temporizador = window.setInterval(() => {
+
+                indiceActivo = (indiceActivo + 1) % slides.length;
+
+                actualizarDiapositivas();
+
+            }, INTERVALO);
+        }
+    }
+
+    function seleccionar(indice) {
+
+        const total = slides.length;
+
+        indiceActivo = ((indice % total) + total) % total;
+
+        actualizarDiapositivas();
+    }
+
+    frame.addEventListener("keydown", (event) => {
+
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+
+        event.preventDefault();
+
+        seleccionar(indiceActivo + (event.key === "ArrowRight" ? 1 : -1));
+        actualizarAutoplay();
+    });
+
+    document.addEventListener("visibilitychange", actualizarAutoplay);
+
+    if (typeof movimientoReducido.addEventListener === "function") {
+        movimientoReducido.addEventListener("change", actualizarAutoplay);
+    }
+
+    if (slides.length <= 1 && dotsContainer) {
+        dotsContainer.hidden = true;
+    }
+
+    actualizarDiapositivas();
+    actualizarAutoplay();
+}
+
+
+// ========================================
 // FORMULARIO DE PERSONALIZACIÓN
 // ========================================
 
@@ -448,34 +581,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
     // ========================================
-    // HERO CAROUSEL AUTOMÁTICO
+    // CARRUSEL DE PORTADA
     // ========================================
 
-    const slides = document.querySelectorAll(".hero-slide");
-
-    if (slides.length > 1) {
-
-        let indiceActual = 0;
-
-        // Dejar visible solamente la primera imagen
-        slides.forEach((slide, indice) => {
-            slide.classList.toggle("is-active", indice === 0);
-        });
-
-        // Cambiar automáticamente cada 5 segundos
-        setInterval(() => {
-
-            slides[indiceActual].classList.remove("is-active");
-
-            indiceActual = (indiceActual + 1) % slides.length;
-
-            slides[indiceActual].classList.add("is-active");
-
-        }, 5000);
-
-    } else {
-        console.warn("El carrusel necesita al menos dos elementos con la clase .hero-slide");
-    }
+    inicializarCarruselPortada();
 
 
     // ========================================
