@@ -18,15 +18,17 @@ function obtenerElemento(id) {
     return document.getElementById(id);
 }
 
+function crearUrlWhatsApp(mensaje) {
+    return `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
+}
+
 function abrirWhatsApp(mensaje) {
     if (!/^\d{10,15}$/.test(WHATSAPP_NUMERO)) {
         alert("Configurá el número de WhatsApp en script.js antes de continuar.");
         return;
     }
 
-    const url = `https://wa.me/${WHATSAPP_NUMERO}?text=${encodeURIComponent(mensaje)}`;
-
-    window.open(url, "_blank", "noopener,noreferrer");
+    window.open(crearUrlWhatsApp(mensaje), "_blank", "noopener,noreferrer");
 }
 
 
@@ -271,8 +273,106 @@ function inicializarCarruselCasos() {
 // FORMULARIO DE PERSONALIZACIÓN
 // ========================================
 
+let archivoParaDescargar = null;
+
+function ocultarAvisoCompartir() {
+    const aviso = obtenerElemento("form-share-note");
+
+    if (aviso) aviso.hidden = true;
+}
+
+function descargarArchivo(archivo) {
+    if (!archivo) return false;
+
+    try {
+        const url = URL.createObjectURL(archivo);
+        const enlace = document.createElement("a");
+
+        enlace.href = url;
+        enlace.download = archivo.name || "referencia";
+        enlace.rel = "noopener";
+        enlace.style.display = "none";
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+
+        window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+        return true;
+    } catch (error) {
+        console.warn("No se pudo descargar el archivo:", error);
+        return false;
+    }
+}
+
+function puedeCompartirArchivo(archivo) {
+    if (
+        !archivo ||
+        typeof navigator.share !== "function" ||
+        typeof navigator.canShare !== "function"
+    ) {
+        return false;
+    }
+
+    try {
+        return navigator.canShare({ files: [archivo] });
+    } catch (error) {
+        return false;
+    }
+}
+
+function mostrarAlternativaManual(mensaje, descargaIniciada) {
+    const aviso = obtenerElemento("form-share-note");
+    const texto = obtenerElemento("form-share-note-text");
+    const enlace = obtenerElemento("form-share-note-link");
+
+    if (!aviso || !texto) return;
+
+    texto.textContent = descargaIniciada
+        ? "Descargamos tu archivo. En WhatsApp, tocá el ícono del clip y adjuntalo antes de enviar."
+        : "No pudimos descargar el archivo automáticamente. Usá el botón «Descargar archivo» y luego adjuntalo en WhatsApp desde el ícono del clip.";
+
+    if (enlace) {
+        enlace.href = crearUrlWhatsApp(mensaje);
+        enlace.hidden = false;
+    }
+
+    aviso.hidden = false;
+}
+
+function usarAlternativaManual(archivo, mensaje) {
+    archivoParaDescargar = archivo;
+
+    const descargaIniciada = descargarArchivo(archivo);
+
+    abrirWhatsApp(mensaje);
+    mostrarAlternativaManual(mensaje, descargaIniciada);
+}
+
+async function compartirArchivoIdea(archivo, mensaje) {
+    if (puedeCompartirArchivo(archivo)) {
+        try {
+            await navigator.share({
+                files: [archivo],
+                text: mensaje,
+                title: "Idea para Six Seven Stampa"
+            });
+
+            return;
+        } catch (error) {
+            // Si la persona cierra el menú de compartir, no es un error.
+            if (error?.name === "AbortError") return;
+        }
+    }
+
+    usarAlternativaManual(archivo, mensaje);
+}
+
 function enviarIdea(event) {
     event.preventDefault();
+
+    ocultarAvisoCompartir();
+    archivoParaDescargar = null;
 
     const formulario = event.currentTarget;
 
@@ -308,6 +408,11 @@ function enviarIdea(event) {
         "Quedo atento/a a su respuesta."
     ].join("\n");
 
+    if (archivo) {
+        compartirArchivoIdea(archivo, mensaje);
+        return;
+    }
+
     abrirWhatsApp(mensaje);
 }
 
@@ -322,8 +427,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const archivoInput = obtenerElemento("archivo");
     const archivoLabel = document.querySelector(".file-label span");
+    const descargarArchivoBtn = obtenerElemento("form-share-note-download");
 
     archivoInput?.addEventListener("change", () => {
+
+        ocultarAvisoCompartir();
+        archivoParaDescargar = null;
 
         if (!archivoLabel) return;
 
@@ -331,6 +440,10 @@ document.addEventListener("DOMContentLoaded", () => {
             ? archivoInput.files[0].name
             : "Subí tu logo o referencia (Opcional)";
 
+    });
+
+    descargarArchivoBtn?.addEventListener("click", () => {
+        descargarArchivo(archivoParaDescargar);
     });
 
 

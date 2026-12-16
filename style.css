@@ -771,6 +771,60 @@ body.cases-lightbox-open {
 }
 
 
+/* Aviso cuando el archivo se adjunta manualmente */
+
+.form-share-note {
+    margin-top: 16px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    border-left: 3px solid #d2cec5;
+    border-radius: 4px;
+    background: rgba(255, 255, 255, .04);
+    color: #cfcfcf;
+    font-size: 12.5px;
+    line-height: 1.55;
+}
+
+.form-share-note[hidden],
+.form-share-note [hidden] {
+    display: none !important;
+}
+
+.form-share-note p {
+    margin: 0;
+}
+
+.form-share-note-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin-top: 10px;
+}
+
+.form-share-note-link {
+    padding: 0;
+    border: none;
+    background: none;
+    color: white;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+
+.form-share-note-link:hover {
+    color: #d2cec5;
+}
+
+.form-share-note-link:focus-visible {
+    outline: 2px solid #d2cec5;
+    outline-offset: 3px;
+}
+
+
 /* ========================================
    GUÍA DE TALLES
 ======================================== */
